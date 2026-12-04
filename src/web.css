@@ -4,7 +4,35 @@ html.cc-web, html.cc-web body { background: radial-gradient(circle at 50% 30%, #
 html.cc-web body:has(#app.theme-minimal) { background: #ececef; }
 html.cc-web body:has(#app.theme-minimal.cc-dark) { background: #0c0c0e; }
 html.cc-web body { overflow: auto; padding: 16px; }
-html.cc-web .clock-shell { max-height: calc(100vh - 32px); }
+
+/* Phones: the screens are laid out for a card at least ~400px wide (the Windows app's smallest
+ * window). Below that, labels collide, so the card keeps its 400px design size and
+ * web-bridge.js scales it to fit the screen with CSS zoom, the same way the app scales up
+ * when maximized. Every skin keeps its proportions. */
+html.cc-web-phone body { padding: 0; min-height: 100dvh; overflow-x: hidden; }
+html.cc-web-phone .clock-shell { width: 400px !important; min-width: 400px !important; }
+/* Clean Minimal's tab row needs ~500px with its icons; on phones the words alone fit. */
+html.cc-web-phone #app.theme-minimal .view-tabs .cc-icon { display: none !important; }
+html.cc-web-phone body::before { content: "Web preview"; bottom: 2px; font-size: 10px; padding: 3px 8px; white-space: nowrap; }
+html.cc-web.cc-web-phone.cc-web-demo body::before { content: "Web preview · demo"; }
+
+/* Shown in every older tab once a newer Cute Clock tab opens (see web-bridge.js). */
+#ccWebOtherTab {
+  position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px;
+  background: rgba(15, 12, 20, .72); backdrop-filter: blur(3px);
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+}
+#ccWebOtherTab > div {
+  max-width: 340px; padding: 22px 22px 18px; border-radius: 16px; background: #fff; color: #18181b;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35); text-align: center;
+}
+#ccWebOtherTab strong { display: block; font-size: 17px; margin-bottom: 8px; }
+#ccWebOtherTab p { margin: 0 0 16px; font-size: 14px; line-height: 1.45; color: #52525b; }
+#ccWebOtherTab button {
+  font: 600 14px "Segoe UI", system-ui, Arial, sans-serif; padding: 10px 18px; border: 0; border-radius: 10px;
+  background: #e0457b; color: #fff; cursor: pointer;
+}
+#ccWebOtherTab button:focus-visible { outline: 3px solid #f9a8c4; outline-offset: 2px; }
 
 /* Window buttons, tray, quit, global shortcuts, taskbar progress and the corner widget
  * belong to Windows; a browser tab has none of them. */
