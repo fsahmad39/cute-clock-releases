@@ -130,6 +130,7 @@
   // Runs just after each resize so it comes after the page's own fitMaximizedShell, which
   // clears the zoom.
   const DESIGN_WIDTH = 400, DESIGN_HEIGHT = DESIGN_WIDTH * 849 / 490;
+  let lastApplied = '|';
   function fitPhone() {
     const shell = document.getElementById('app');
     if (!shell) return;
@@ -139,12 +140,59 @@
     const height = Math.min(window.innerHeight, (window.screen && window.screen.height) || window.innerHeight);
     const phone = width < DESIGN_WIDTH + 40;
     document.documentElement.classList.toggle('cc-web-phone', phone);
-    shell.style.zoom = phone ? Math.min(width / DESIGN_WIDTH, (height - 4) / DESIGN_HEIGHT).toFixed(3) : '';
+    // Clean Minimal is flat, so on a phone it can grow taller to use the whole screen (more
+    // room for the Week chart and lists). Picture skins keep their shape so the art is not stretched.
+    const tall = phone && shell.classList.contains('theme-minimal');
+    if (tall) {
+      const zoom = width / DESIGN_WIDTH;
+      shell.style.zoom = zoom.toFixed(3);
+      shell.style.height = Math.round(Math.min(DESIGN_WIDTH * 2.3, Math.max(DESIGN_HEIGHT, (height - 30) / zoom))) + 'px';
+    } else {
+      shell.style.zoom = phone ? Math.min(width / DESIGN_WIDTH, (height - 4) / DESIGN_HEIGHT).toFixed(3) : '';
+      shell.style.height = '';
+    }
+    document.documentElement.classList.toggle('cc-web-tall', tall);
+    // The Week and Settings pages are positioned in pixels by extras.js, which re-measures on
+    // window resize. Tell it when the card's phone size changed. Compared with the size this
+    // function last applied (not the live style, which the page's own resize handler clears),
+    // so the resize it sends cannot start a loop.
+    const applied = shell.style.zoom + '|' + shell.style.height;
+    if (applied !== lastApplied) { lastApplied = applied; window.dispatchEvent(new Event('resize')); }
   }
-  const fitSoon = () => setTimeout(fitPhone, 0);
+  const fitSoon = () => { setTimeout(fitPhone, 0); queueFitText(); };
   window.addEventListener('resize', fitSoon);
   window.addEventListener('orientationchange', fitSoon);
-  document.addEventListener('DOMContentLoaded', fitSoon, { once: true });
+  document.addEventListener('DOMContentLoaded', () => {
+    fitSoon();
+    // Numbers change as time passes and pages open, so re-check whenever the card's text changes.
+    const app = document.getElementById('app');
+    if (app) new MutationObserver(queueFitText).observe(app, { childList: true, subtree: true, characterData: true });
+    // Switching pages only changes classes, so also re-check after every click.
+    // A skin change can switch between the tall and fixed-shape phone layouts.
+    document.addEventListener('click', fitSoon, true);
+  }, { once: true });
+
+  // Safety net for long numbers on phones (a 100-hour month, a $1,000 week): any value that
+  // still does not fit its box is shrunk a little, down to 60% of its size, instead of
+  // spilling out or being cut off with "…". Desktop sizes are left untouched.
+  const VALUES = ['.cc-x-stats strong', '.monthly-card-value', '.tax-card-value', '.timesheet-card-value', '.money',
+    '.break-time', '#mainTimer', '.footer-strip .value', '.cc-metric-value', '.timesheet-row-metrics span',
+    '.session-metrics span', '.tax-day-metrics span', '.cc-calendar-footer strong'].join(',');
+  let fitTextTimer = 0;
+  function queueFitText() { clearTimeout(fitTextTimer); fitTextTimer = setTimeout(fitText, 60); }
+  function fitText() {
+    const phone = document.documentElement.classList.contains('cc-web-phone');
+    for (const el of document.querySelectorAll(VALUES)) {
+      if (el.style.getPropertyValue('font-size')) el.style.removeProperty('font-size');
+      if (!phone || !el.clientWidth) continue;
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      const min = size * 0.6;
+      while (el.scrollWidth > el.clientWidth + 1 && size > min) {
+        size -= 0.5;
+        el.style.setProperty('font-size', size + 'px', 'important');
+      }
+    }
+  }
 
   // ---------- Extras (settings, reminders) ----------
   const EXTRAS_KEY = demo ? 'ccweb.extras.demo' : 'ccweb.extras';
