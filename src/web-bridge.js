@@ -227,7 +227,7 @@
   let settings = readSettings();
   const config = () => ({ settings: { ...settings }, hotkeys: {}, hotkeyStatus: {} });
   window.cuteClockExtras = {
-    version: "1.4.5 (web)", // filled in by build-web.js from package.json, e.g. "1.4.5 (web)"
+    version: "1.5.0 (web)", // filled in by build-web.js from package.json, e.g. "1.4.5 (web)"
     get: config,
     set(patch) {
       settings = { ...settings, ...(patch || {}), hotkeys: false, taskbarProgress: false };
