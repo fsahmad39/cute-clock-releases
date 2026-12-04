@@ -27,8 +27,6 @@ html.cc-web-phone .timesheet-row-metrics span { overflow: visible !important; te
 
 /* Clean Minimal's tab row needs ~500px with its icons; on phones the words alone fit. */
 html.cc-web-phone #app.theme-minimal .view-tabs .cc-icon { display: none !important; }
-html.cc-web-phone body::before { content: "Web preview"; bottom: 2px; font-size: 10px; padding: 3px 8px; white-space: nowrap; }
-html.cc-web.cc-web-phone.cc-web-demo body::before { content: "Web preview · demo"; }
 
 /* Shown in every older tab once a newer Cute Clock tab opens (see web-bridge.js). */
 #ccWebOtherTab {
@@ -57,11 +55,16 @@ html.cc-web .cc-s-link[data-page="keys"],
 html.cc-web .cc-s-link[data-page="mini"],
 html.cc-web .cc-s-card:has([data-key="taskbarProgress"]) { display: none !important; }
 
-/* A small banner so nobody mistakes the preview for the real thing. */
-html.cc-web body::before {
-  content: "Cute Clock web preview";
+/* The demo (?demo) wears a small tag so its sample hours are never mistaken for real ones.
+ * The real page has no tag. */
+html.cc-web.cc-web-demo body::before {
+  content: "Demo · sample data, nothing is saved online";
   position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 9999;
-  font: 600 11px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .02em;
+  font: 600 11px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .02em; white-space: nowrap;
   padding: 5px 10px; border-radius: 999px; color: #fff; background: rgba(0,0,0,.45); pointer-events: none;
 }
-html.cc-web.cc-web-demo body::before { content: "Cute Clock web preview · demo data, nothing is saved online"; }
+html.cc-web.cc-web-phone.cc-web-demo body::before { content: "Demo"; bottom: 2px; font-size: 10px; padding: 3px 8px; }
+
+/* Forgot password? sits under Sign in (web-signin.js). */
+#ccWebForgot { justify-self: center; }
+#ccWebForgotNote { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; text-align: center; overflow-wrap: anywhere; }

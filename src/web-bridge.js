@@ -110,7 +110,27 @@
       window.open('https://console.firebase.google.com/project/' + req('./team-config.json').projectId + '/authentication/users', '_blank', 'noopener');
       return { ok: true };
     }),
-    onStatus(callback) { listeners.add(callback); return () => listeners.delete(callback); }
+    onStatus(callback) { listeners.add(callback); return () => listeners.delete(callback); },
+    // Web only: Firebase emails a link to choose a new password. The answer is the same whether
+    // or not the email has a login, so the page never reveals who has an account.
+    async resetPassword(email) {
+      if (demo) return { ok: false, message: 'The demo cannot reset passwords. Open Cute Clock without ?demo.' };
+      const sent = { ok: true, message: 'If ' + email + ' has a Cute Clock login, a reset link is on its way. Check your inbox and spam folder, choose a new password, then sign in here.' };
+      try {
+        const response = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=' + encodeURIComponent(req('./team-config.json').apiKey), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ requestType: 'PASSWORD_RESET', email }), signal: AbortSignal.timeout(20000)
+        });
+        if (response.ok) return sent;
+        const code = String(((await response.json().catch(() => ({}))).error || {}).message || '');
+        if (/EMAIL_NOT_FOUND/.test(code)) return sent;
+        if (/INVALID_EMAIL/.test(code)) return { ok: false, message: 'That does not look like an email address. Check it and try again.' };
+        if (/TOO_MANY|EXCEED/.test(code)) return { ok: false, message: 'Too many reset requests. Wait a while, then try again.' };
+        return { ok: false, message: 'The reset email could not be sent right now. Try again later or ask a team admin.' };
+      } catch (_) {
+        return { ok: false, message: 'Offline. Connect to the internet, then press Forgot password? again.' };
+      }
+    }
   };
 
   // Polling: light while the tab is hidden, an immediate check when it comes back.
@@ -207,7 +227,7 @@
   let settings = readSettings();
   const config = () => ({ settings: { ...settings }, hotkeys: {}, hotkeyStatus: {} });
   window.cuteClockExtras = {
-    version: 'web preview',
+    version: "1.4.5 (web)", // filled in by build-web.js from package.json, e.g. "1.4.5 (web)"
     get: config,
     set(patch) {
       settings = { ...settings, ...(patch || {}), hotkeys: false, taskbarProgress: false };
