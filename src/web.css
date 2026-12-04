@@ -1,0 +1,25 @@
+/* Cute Clock web prototype: page backdrop and hiding what only the Windows app can do.
+ * Everything is scoped to html.cc-web (set by web-bridge.js), so the app itself never sees it. */
+html.cc-web, html.cc-web body { background: radial-gradient(circle at 50% 30%, #3a2a40, #140f18 70%); }
+html.cc-web body:has(#app.theme-minimal) { background: #ececef; }
+html.cc-web body:has(#app.theme-minimal.cc-dark) { background: #0c0c0e; }
+html.cc-web body { overflow: auto; padding: 16px; }
+html.cc-web .clock-shell { max-height: calc(100vh - 32px); }
+
+/* Window buttons, tray, quit, global shortcuts, taskbar progress and the corner widget
+ * belong to Windows; a browser tab has none of them. */
+html.cc-web .window-controls,
+html.cc-web #closeHitbox,
+html.cc-web #ccTeamQuit,
+html.cc-web .cc-s-link[data-page="keys"],
+html.cc-web .cc-s-link[data-page="mini"],
+html.cc-web .cc-s-card:has([data-key="taskbarProgress"]) { display: none !important; }
+
+/* A small banner so nobody mistakes the preview for the real thing. */
+html.cc-web body::before {
+  content: "Cute Clock web preview";
+  position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 9999;
+  font: 600 11px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .02em;
+  padding: 5px 10px; border-radius: 999px; color: #fff; background: rgba(0,0,0,.45); pointer-events: none;
+}
+html.cc-web.cc-web-demo body::before { content: "Cute Clock web preview · demo data, nothing is saved online"; }

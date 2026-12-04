@@ -1,0 +1,405 @@
+/* Cute Clock 1.4.0: Monthly sub-navigation (Month / Week / Taxes), the Week and Settings pages,
+ * accent colours for Clean Minimal, and the mini widget extras.
+ * The pages copy the Taxes page's box and panel look at runtime (extras.js layout()), so they sit
+ * correctly in every skin; colours come from the skin's own variables where it has them. */
+
+/* ---------- Shared tokens ---------- */
+#app {
+  --x-bg: #141118; --x-raised: rgba(255, 255, 255, .07); --x-raised-2: rgba(255, 255, 255, .11); --x-frame: rgba(255, 255, 255, .14);
+  --x-text: #f4f4f5; --x-muted: #b4b4bd; --x-accent: #ff4fa3; --x-on-accent: #fff;
+  --x-font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --x-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+}
+#app.new-skin {
+  --x-bg: var(--cc-surface); --x-raised: var(--cc-raised); --x-frame: var(--cc-frame);
+  --x-text: var(--cc-text); --x-muted: var(--cc-muted); --x-accent: var(--cc-accent);
+  --x-raised-2: color-mix(in srgb, var(--cc-raised) 70%, var(--cc-text) 8%);
+}
+#app.theme-future, #app.theme-matte { --x-on-accent: #04101e; }
+#app.theme-minimal { --x-raised-2: color-mix(in srgb, var(--cc-raised) 80%, var(--cc-text) 6%); --x-on-accent: #fff; }
+
+/* ---------- Tabs: Taxes folds into Monthly; Settings is a real tab ---------- */
+#taxesTab.cc-folded-tab { display: none !important; }
+/* Clock, Monthly, Timesheet, Settings, Undo (+ Team): widths follow the label lengths. */
+html #app #viewTabs { grid-template-columns: minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.45fr) minmax(0,1.35fr) minmax(0,1fr) !important; }
+html #app #viewTabs:has(#teamAccountButton) { grid-template-columns: minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.45fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1fr) !important; }
+html #app #viewTabs .view-tab { white-space: nowrap; overflow: hidden; }
+html #app:not(.new-skin) #viewTabs .view-tab { font-size: clamp(10px, 2.55cqw, 13px) !important; letter-spacing: 0 !important; }
+html #app.theme-minimal #viewTabs .view-tab { font-size: 12.5px !important; gap: 5px; }
+#app:not(.new-skin) #settingsTab .cc-icon { display: none; }
+#app.theme-minimal #settingsTab .cc-icon { width: 15px; height: 15px; filter: brightness(0); opacity: .55; }
+#app.theme-minimal #settingsTab.active .cc-icon { opacity: .85; }
+#app.theme-minimal.cc-dark #settingsTab .cc-icon { filter: brightness(0) invert(1); }
+
+/* Measuring the Taxes page box while it is hidden (extras.js layout()). */
+#app.cc-measure .taxes-view { display: grid !important; visibility: hidden !important; }
+
+/* ---------- Monthly: Month / Week / Taxes switcher ---------- */
+.cc-subnav {
+  position: absolute; z-index: 80; display: none; gap: 2px; padding: 3px; box-sizing: border-box;
+  background: var(--x-raised); border: 1px solid var(--x-frame); border-radius: 10px;
+  font-family: var(--x-font); -webkit-app-region: no-drag;
+}
+#app.cc-money .cc-subnav { display: flex; }
+.cc-subnav button {
+  flex: 1; border: 0; border-radius: 7px; background: transparent; color: var(--x-muted);
+  font: 600 12.5px/1 var(--x-font); cursor: pointer; text-transform: none; letter-spacing: 0;
+}
+.cc-subnav button:hover { color: var(--x-text); }
+.cc-subnav button.active { background: var(--x-bg); color: var(--x-text); box-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+#app:not(.new-skin) .cc-subnav { background: #141118; border-color: rgba(255, 255, 255, .22); box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+#app.new-skin .cc-subnav { background: var(--cc-surface); }
+#app.new-skin:not(.theme-minimal) .cc-subnav button.active { background: var(--cc-raised); box-shadow: inset 0 0 0 1px var(--cc-accent), 0 0 6px var(--cc-glow); }
+#app.theme-minimal .cc-subnav { background: var(--cc-raised); border: 0; }
+#app.theme-minimal .cc-subnav button.active { background: var(--cc-surface); }
+#app.cc-money :is(.monthly-view, .taxes-view, .cc-calendar) { margin-top: var(--cc-sub-offset, 0px) !important; }
+
+/* ---------- New pages (Week, Settings) ---------- */
+.cc-page {
+  position: absolute; z-index: 74; display: none; box-sizing: border-box; overflow: auto;
+  color: var(--x-text); font: 400 13px/1.4 var(--x-font); text-align: left; text-transform: none; letter-spacing: 0;
+  -webkit-user-select: none; user-select: none; -webkit-app-region: no-drag;
+}
+.cc-page * { text-shadow: none !important; box-sizing: border-box; }
+#app.view-week .cc-week, #app.view-settings .cc-settings { display: block; }
+#app:is(.view-week, .view-settings) :is(.main-grid, .button-row, .helper-note, .monthly-view, .taxes-view, .timesheet-view, .cc-calendar, .daily-total-counter) {
+  opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+}
+#app.theme-minimal .cc-page { color-scheme: light; }
+#app.theme-minimal.cc-dark .cc-page, #app:not(.theme-minimal) .cc-page { color-scheme: dark; }
+.cc-page :is(button, input, select):focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+/* Scrollbars follow the skin's accent everywhere (the base app hard-codes pink on its lists, and
+ * scrollbar-color wins over ::-webkit-scrollbar, so override it for every element). */
+.cc-page { scrollbar-width: thin; scrollbar-color: var(--x-accent) transparent; }
+/* Base-app labels that were hard-coded pink: follow the skin's own accent in the non-pink skins. */
+#app.new-skin .timesheet-row-head > span:is(:nth-child(2), :last-child), #app.new-skin .timesheet-session-edit-button span { color: inherit !important; }
+#app.new-skin :is(#sessionCountNote, #taxMonthLabel, #timesheetRangeLabel, .monthly-card-label) { color: var(--cc-accent-strong, var(--cc-accent)) !important; }
+#app.new-skin #monthLabel { border-color: var(--cc-frame) !important; }
+body:has(#app.new-skin) * { scrollbar-color: color-mix(in srgb, var(--cc-accent) 75%, transparent) transparent !important; }
+body:has(#app.theme-minimal) * { scrollbar-width: thin !important; scrollbar-color: color-mix(in srgb, var(--cc-accent) 60%, var(--cc-frame)) transparent !important; }
+
+/* ---------- Week page ---------- */
+.cc-week { padding: 14px 16px 16px; }
+.cc-x-weeknav { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+.cc-x-weeknav div { display: grid; text-align: center; gap: 2px; }
+.cc-x-weeknav strong { font: 600 17px/1.2 var(--x-display); }
+.cc-x-weeknav span { color: var(--x-muted); font-size: 12px; }
+.cc-x-icon-btn {
+  width: 32px; height: 32px; border: 1px solid var(--x-frame); border-radius: 8px; background: transparent;
+  color: var(--x-text); font: 400 20px/1 var(--x-font); cursor: pointer;
+}
+.cc-x-icon-btn:hover:not(:disabled) { background: var(--x-raised); }
+.cc-x-icon-btn:disabled { opacity: .3; cursor: default; }
+.cc-x-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.cc-x-stats div { display: grid; gap: 4px; padding: 10px; background: var(--x-raised); border-radius: 10px; min-width: 0; }
+.cc-x-stats span { color: var(--x-muted); font-size: 11px; white-space: nowrap; }
+.cc-x-stats strong { font: 600 16px/1.1 var(--x-display); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-x-chart { margin: 0 0 10px; }
+.cc-x-chart figcaption { color: var(--x-muted); font-size: 12px; margin-bottom: 8px; }
+.cc-x-plot { position: relative; height: 150px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cc-x-col { display: flex; flex-direction: column; min-width: 0; border-radius: 8px; cursor: default; outline: none; }
+.cc-x-col:hover .cc-x-bar-area, .cc-x-col:focus-visible .cc-x-bar-area { background: var(--x-raised); }
+.cc-x-bar-area { position: relative; flex: 1; border-bottom: 1px solid var(--x-frame); border-radius: 6px 6px 0 0; }
+.cc-x-bar { position: absolute; left: 24%; right: 24%; bottom: 0; background: var(--x-accent); border-radius: 4px 4px 0 0; }
+.cc-x-bar-value {
+  position: absolute; left: 50%; transform: translate(-50%, -4px); color: var(--x-text);
+  font: 600 11px/1 var(--x-font); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.cc-x-day { height: 18px; padding-top: 5px; text-align: center; color: var(--x-muted); font-size: 11px; }
+.cc-x-col.today .cc-x-day { color: var(--x-text); font-weight: 700; }
+.cc-x-goal { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--x-muted); opacity: .55; pointer-events: none; z-index: 1; }
+.cc-x-goal span { position: absolute; right: 0; bottom: 2px; color: var(--x-muted); font-size: 10px; }
+.cc-x-tip {
+  position: absolute; z-index: 3; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+  padding: 5px 8px; border-radius: 6px; background: var(--x-text); color: var(--x-bg);
+  font: 500 11px/1.2 var(--x-font); box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+}
+.cc-x-insight { margin: 4px 0 12px; color: var(--x-muted); font-size: 12.5px; }
+.cc-x-insight strong { color: var(--x-text); font-weight: 600; }
+.cc-x-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.cc-x-table th { color: var(--x-muted); font-weight: 500; font-size: 11px; text-align: left; padding: 0 0 6px; }
+.cc-x-table td { padding: 6px 0; border-top: 1px solid var(--x-frame); }
+.cc-x-table :is(th, td):not(:first-child) { text-align: right; }
+.cc-x-table tr.empty td { color: var(--x-muted); }
+
+/* ---------- Settings page (Windows 11 Settings-style) ---------- */
+.cc-settings { padding: 0 0 16px; }
+.cc-s-head {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 14px 16px 10px;
+  background: inherit; backdrop-filter: blur(8px);
+}
+.cc-s-head h2 { margin: 0; font: 600 22px/1.2 var(--x-display); letter-spacing: -.01em; color: var(--x-text); }
+.cc-s-head h2 span { color: var(--x-muted); cursor: pointer; }
+.cc-s-head h2 span:hover { color: var(--x-text); }
+.cc-s-head h2 i { font-style: normal; color: var(--x-muted); margin: 0 2px; }
+.cc-s-back {
+  width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 auto; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--x-text); cursor: pointer;
+}
+.cc-s-back:hover { background: var(--x-raised); }
+.cc-s-body { padding: 0 16px; }
+.cc-s-body h3 { margin: 16px 2px 8px; color: var(--x-text); font: 600 13px/1.2 var(--x-font); }
+.cc-s-body h3:first-child { margin-top: 4px; }
+.cc-s-note { margin: 8px 2px 0; color: var(--x-muted); font-size: 11.5px; }
+
+/* Hero: current skin + version (like the Windows Settings home header). */
+.cc-s-hero { display: flex; align-items: center; gap: 14px; padding: 12px; margin-bottom: 14px; background: var(--x-raised); border-radius: 10px; }
+.cc-s-hero img { width: 56px; height: auto; border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.cc-s-hero div { display: grid; gap: 3px; justify-items: start; }
+.cc-s-hero strong { font: 600 16px/1.2 var(--x-display); }
+.cc-s-hero span { color: var(--x-muted); font-size: 12px; }
+.cc-s-hero .cc-x-btn { margin-top: 6px; }
+
+/* Setting cards: icon, title + description, control on the right; optional expanded area. */
+.cc-s-list { display: grid; gap: 4px; }
+.cc-s-card {
+  display: block; width: 100%; margin: 0 0 4px; padding: 0; text-align: left; color: var(--x-text);
+  background: var(--x-raised); border: 1px solid var(--x-frame); border-radius: 8px; font: inherit;
+}
+.cc-s-card-main { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 14px; }
+.cc-s-icon { display: grid; place-items: center; width: 20px; flex: 0 0 auto; color: var(--x-text); opacity: .9; }
+.cc-s-text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.cc-s-text strong { font: 400 13.5px/1.3 var(--x-font); }
+.cc-s-text small { color: var(--x-muted); font-size: 11.5px; line-height: 1.35; }
+.cc-s-link { cursor: pointer; }
+.cc-s-link:hover { background: var(--x-raised-2); }
+.cc-s-chevron { display: grid; place-items: center; color: var(--x-muted); }
+.cc-s-extra { border-top: 1px solid var(--x-frame); padding: 6px 14px 8px 48px; }
+.cc-s-extra.off { opacity: .45; }
+.cc-s-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; font-size: 12.5px; }
+.cc-s-row + .cc-s-row { border-top: 1px solid var(--x-frame); }
+.cc-s-toggle { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; color: var(--x-muted); font-size: 12.5px; cursor: pointer; }
+.cc-s-select {
+  min-width: 150px; height: 32px; padding: 0 8px; border: 1px solid var(--x-frame); border-radius: 6px;
+  background: var(--x-bg); color: var(--x-text); font: 400 12.5px/1 var(--x-font);
+}
+
+/* Skin picker grid. */
+.cc-s-skins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.cc-s-skin {
+  display: grid; gap: 6px; justify-items: center; padding: 8px 6px; border: 2px solid transparent; border-radius: 10px;
+  background: var(--x-raised); color: var(--x-text); font: 500 11px/1.2 var(--x-font); cursor: pointer; text-align: center;
+}
+.cc-s-skin img { width: 100%; max-width: 92px; height: auto; border-radius: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.cc-s-skin:hover { background: var(--x-raised-2); }
+.cc-s-skin.active { border-color: var(--x-accent); }
+
+/* Accent swatches. */
+.cc-s-swatches { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0 2px; }
+.cc-s-swatch { display: grid; justify-items: center; gap: 4px; width: 52px; padding: 4px 0; border: 0; border-radius: 8px; background: transparent; color: var(--x-muted); cursor: pointer; }
+.cc-s-swatch span { width: 26px; height: 26px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.cc-s-swatch.active span { box-shadow: 0 0 0 2px var(--x-bg), 0 0 0 4px var(--sw); }
+.cc-s-swatch em { font: 500 10.5px/1 var(--x-font); font-style: normal; }
+.cc-s-swatch.active em { color: var(--x-text); }
+.cc-s-swatch:hover { background: var(--x-raised-2); }
+
+/* Shared small controls. */
+.cc-x-switch {
+  appearance: none; flex: 0 0 auto; position: relative; width: 40px; height: 20px; margin: 0; border-radius: 999px;
+  border: 1px solid var(--x-muted); background: transparent; cursor: pointer; transition: background .15s;
+}
+.cc-x-switch::before {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--x-muted); transition: transform .15s, background .15s;
+}
+.cc-x-switch:checked { background: var(--x-accent); border-color: var(--x-accent); }
+.cc-x-switch:checked::before { transform: translateX(20px); background: var(--x-on-accent); }
+.cc-x-num { display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap; align-items: center; gap: 6px; flex: 0 0 auto; white-space: nowrap; }
+.cc-x-num > * { flex: 0 0 auto; display: inline-block !important; }
+.cc-x-num input {
+  width: 62px; height: 30px; padding: 0 8px; border: 1px solid var(--x-frame); border-radius: 6px;
+  background: var(--x-bg); color: var(--x-text); font: 500 13px/1 var(--x-font); text-align: right;
+}
+.cc-x-num input:focus { outline: 2px solid var(--x-accent); outline-offset: 0; border-color: transparent; }
+.cc-x-num em { color: var(--x-muted); font: 400 12px/1 var(--x-font); font-style: normal; }
+.cc-x-seg { display: inline-flex; flex: 0 0 auto; gap: 2px; padding: 2px; background: var(--x-bg); border: 1px solid var(--x-frame); border-radius: 8px; }
+.cc-x-seg button {
+  min-width: 34px; padding: 6px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--x-muted);
+  font: 500 12px/1 var(--x-font); cursor: pointer;
+}
+.cc-x-seg button.active { background: var(--x-accent); color: var(--x-on-accent); }
+.cc-x-range { width: 120px; accent-color: var(--x-accent); }
+.cc-x-btn {
+  margin-top: 10px; padding: 8px 14px; border: 1px solid var(--x-frame); border-radius: 6px; background: var(--x-raised);
+  color: var(--x-text); font: 500 12.5px/1 var(--x-font); cursor: pointer;
+}
+.cc-x-btn:hover { background: var(--x-raised-2); }
+.cc-x-btn:disabled { opacity: .5; cursor: default; }
+.cc-x-btn.primary { background: var(--x-accent); border-color: var(--x-accent); color: var(--x-on-accent); }
+.cc-s-card-main > .cc-x-btn, .cc-team-buttons .cc-x-btn, .cc-s-row .cc-x-btn { margin-top: 0; flex: 0 0 auto; }
+.cc-team-buttons { display: inline-flex; flex: 0 0 auto; gap: 6px; }
+
+/* Team & weekly email page. */
+.cc-s-input {
+  flex: 1 1 auto; max-width: 270px; min-width: 0; height: 32px; padding: 0 9px; border: 1px solid var(--x-frame); border-radius: 6px;
+  background: var(--x-bg); color: var(--x-text); font: 400 12.5px/1 var(--x-font);
+}
+.cc-s-input:focus, .cc-s-select:focus { outline: 2px solid var(--x-accent); outline-offset: 0; border-color: transparent; }
+.cc-s-row > span:last-child { text-align: right; overflow-wrap: anywhere; }
+.cc-team-form .cc-s-row > span:first-child { flex: 0 0 auto; }
+.cc-s-note.cc-s-error { color: #e5484d; }
+.cc-s-body h3 small { font-weight: 400; color: var(--x-muted); }
+.cc-x-keys { display: inline-flex; align-items: center; gap: 3px; }
+.cc-page kbd {
+  min-width: 24px; padding: 3px 6px; border: 1px solid var(--x-frame); border-bottom-width: 2px; border-radius: 5px;
+  background: var(--x-bg); color: var(--x-text); font: 600 11px/1.2 var(--x-font); text-align: center;
+}
+.cc-x-warn { margin-left: 6px; color: #f59e0b; font: 600 11px/1 var(--x-font); font-style: normal; }
+
+/* What's new. */
+.cc-x-release { padding: 12px 14px; margin-bottom: 8px; background: var(--x-raised); border: 1px solid var(--x-frame); border-radius: 8px; }
+.cc-x-release.current { border-color: var(--x-accent); }
+.cc-x-release h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px !important; color: var(--x-text); font: 600 14px/1.3 var(--x-display); }
+.cc-x-release h3 span { padding: 3px 7px; border-radius: 999px; background: var(--x-bg); color: var(--x-muted); font: 600 11px/1 var(--x-font); }
+.cc-x-release.current h3 span { background: var(--x-accent); color: var(--x-on-accent); }
+.cc-x-release ul { margin: 0; padding-left: 18px; color: var(--x-text); font-size: 12.5px; line-height: 1.5; }
+.cc-x-release li + li { margin-top: 4px; }
+
+/* ---------- Accent colours (Clean Minimal light and dark) ---------- */
+#app.theme-minimal.cc-accent-violet { --cc-accent: #7c3aed; --cc-accent-strong: #6d28d9; --cc-accent-soft: #f1eafe; --cc-accent-line: #d9c8fb; }
+#app.theme-minimal.cc-accent-blue { --cc-accent: #2563eb; --cc-accent-strong: #1d4ed8; --cc-accent-soft: #e8effd; --cc-accent-line: #c3d4f9; }
+#app.theme-minimal.cc-accent-teal { --cc-accent: #0d9488; --cc-accent-strong: #0f766e; --cc-accent-soft: #e2f4f2; --cc-accent-line: #b5e1dc; }
+#app.theme-minimal.cc-accent-green { --cc-accent: #16a34a; --cc-accent-strong: #15803d; --cc-accent-soft: #e5f5eb; --cc-accent-line: #bce5ca; }
+#app.theme-minimal.cc-accent-orange { --cc-accent: #ea580c; --cc-accent-strong: #c2410c; --cc-accent-soft: #fdede4; --cc-accent-line: #f8cdb3; }
+#app.theme-minimal.cc-accent-graphite { --cc-accent: #52525b; --cc-accent-strong: #3f3f46; --cc-accent-soft: #ededef; --cc-accent-line: #d4d4d8; }
+#app.theme-minimal.cc-dark.cc-accent-violet { --cc-accent: #8b5cf6; --cc-accent-strong: #a78bfa; --cc-accent-soft: rgba(139, 92, 246, .18); --cc-accent-line: rgba(139, 92, 246, .4); }
+#app.theme-minimal.cc-dark.cc-accent-blue { --cc-accent: #3b82f6; --cc-accent-strong: #60a5fa; --cc-accent-soft: rgba(59, 130, 246, .18); --cc-accent-line: rgba(59, 130, 246, .4); }
+#app.theme-minimal.cc-dark.cc-accent-teal { --cc-accent: #0d9488; --cc-accent-strong: #2dd4bf; --cc-accent-soft: rgba(20, 184, 166, .16); --cc-accent-line: rgba(20, 184, 166, .4); }
+#app.theme-minimal.cc-dark.cc-accent-green { --cc-accent: #16a34a; --cc-accent-strong: #4ade80; --cc-accent-soft: rgba(34, 197, 94, .16); --cc-accent-line: rgba(34, 197, 94, .4); }
+#app.theme-minimal.cc-dark.cc-accent-orange { --cc-accent: #ea580c; --cc-accent-strong: #fb923c; --cc-accent-soft: rgba(249, 115, 22, .16); --cc-accent-line: rgba(249, 115, 22, .4); }
+#app.theme-minimal.cc-dark.cc-accent-graphite { --cc-accent: #71717a; --cc-accent-strong: #d4d4d8; --cc-accent-soft: rgba(161, 161, 170, .16); --cc-accent-line: rgba(161, 161, 170, .4); }
+/* Pieces of Clean Minimal that used fixed rose values. */
+#app.theme-minimal[class*="cc-accent-"]:not(.cc-accent-rose) button.action.cc-action-selected { border-color: var(--cc-accent-line); }
+#app.theme-minimal[class*="cc-accent-"]:not(.cc-accent-rose) button.action.cc-action-selected .cc-icon { filter: brightness(0); opacity: .7; }
+#app.theme-minimal.cc-dark[class*="cc-accent-"]:not(.cc-accent-rose) button.action.cc-action-selected .cc-icon { filter: brightness(0) invert(1); opacity: .85; }
+#app.theme-minimal[class*="cc-accent-"]:not(.cc-accent-rose) button.action.clock-in-highlight:not(:disabled) {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--cc-accent) 30%, transparent) !important;
+}
+
+/* ---------- Mini widget ---------- */
+/* Own readout (earnings mode, or the break timer) replaces the built-in one when needed. */
+.cc-x-mini-big, .cc-x-mini-small { display: none !important; }
+body.corner-mode #app.cc-mini-custom :is(#cornerTimer, #cornerStatus) { display: none !important; }
+body.corner-mode #app.cc-mini-custom :is(.cc-x-mini-big, .cc-x-mini-small) { display: block !important; }
+body.corner-mode :is(.cc-subnav, .cc-page) { display: none !important; }
+
+/* Clock / break buttons in the bottom row (they reuse each skin's .mini-control look). */
+.cc-x-mini-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+.cc-x-mini-actions .mini-control { white-space: nowrap; }
+.cc-x-mini-actions .mini-control:disabled { opacity: .45; cursor: default; filter: none; transform: none; }
+body.corner-mode .corner-mini-bottom .corner-gem-small { display: none !important; }
+body.corner-mode #app.theme-minimal .cc-x-mini-actions .mini-control.cc-x-mini-primary {
+  background: var(--cc-accent) !important; border-color: var(--cc-accent) !important; color: #fff !important;
+}
+
+/* On break: the widget takes the skin's own colour (--x-accent: pink in the glitter skins, the
+ * accent colour in Clean Minimal, cyan in Digital Future, silver in Classic Matte) and the big
+ * number counts the break. */
+body.corner-mode #app.cc-mini-break .corner-mini { border-color: var(--x-accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--x-accent) 40%, transparent), 0 10px 30px rgba(0, 0, 0, .3) !important; }
+body.corner-mode #app.cc-mini-break .corner-mini-readout {
+  background: color-mix(in srgb, var(--x-accent) 24%, var(--x-bg)) !important; border-color: var(--x-accent) !important; box-shadow: none !important;
+}
+body.corner-mode #app.cc-mini-break .corner-mini-readout::before,
+body.corner-mode #app.cc-mini-break .corner-mini-readout::after { color: color-mix(in srgb, var(--x-text) 55%, transparent) !important; text-shadow: none !important; }
+body.corner-mode #app.cc-mini-break :is(.cc-x-mini-big, .cc-x-mini-small) {
+  color: var(--x-text) !important; text-shadow: none !important; -webkit-text-fill-color: currentColor !important; background: none !important; filter: none !important;
+}
+body.corner-mode #app.cc-mini-break .cc-x-mini-actions .mini-control.cc-x-mini-primary {
+  background: var(--x-accent) !important; border-color: var(--x-accent) !important; color: var(--x-on-accent) !important;
+}
+
+/* Break past the limit (Settings > Shift & reminders > Long break, 30 min by default): the time
+ * area flashes solid in the skin's colour every other second. extras.js flips .cc-mini-flash (a CSS
+ * animation can't override the skins' !important backgrounds). */
+body.corner-mode #app.cc-mini-flash .corner-mini-readout { background: var(--x-accent) !important; border-color: var(--x-accent) !important; }
+body.corner-mode #app.cc-mini-flash :is(.cc-x-mini-big, .cc-x-mini-small) { color: var(--x-on-accent) !important; }
+body.corner-mode #app.cc-mini-flash .corner-mini-readout::before,
+body.corner-mode #app.cc-mini-flash .corner-mini-readout::after { color: color-mix(in srgb, var(--x-on-accent) 70%, transparent) !important; }
+
+/* 1.4.3: edited / added-by-hand shift note (Monthly list and Timesheet preview) */
+.timesheet-row-note { margin-top: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .01em;
+  color: #b4690e; display: flex; align-items: center; gap: 5px; text-shadow: none; }
+.timesheet-row-note::before { content: '✎'; font-size: 11px; }
+.timesheet-row-note.added::before { content: '+'; font-weight: 800; }
+#app:not(.theme-minimal) .timesheet-row-note, #app.theme-minimal-dark .timesheet-row-note { color: #ffc46b; }
+
+/* 1.4.3: in the glitter skins (Cheetah, Y2K, Goth) the Week, Taxes and Settings pages use the same
+ * type as the older pages: narrow bold labels in capitals, monospaced numbers. */
+#app:not(.new-skin):not(.theme-minimal) {
+  --x-font: "Arial Narrow", "Segoe UI", Tahoma, Arial, sans-serif;
+  --x-display: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+#app:not(.new-skin):not(.theme-minimal) :is(.cc-x-stats span, .cc-x-chart figcaption, .cc-x-table th, .cc-s-body h3) {
+  text-transform: uppercase; font-weight: 800; letter-spacing: .06em; color: var(--x-accent); font-size: 10.5px;
+}
+#app:not(.new-skin):not(.theme-minimal) :is(.cc-x-stats strong, .cc-x-table td + td, .cc-x-bar-value) {
+  font-family: "Consolas", "Courier New", monospace; font-weight: 700;
+}
+#app:not(.new-skin):not(.theme-minimal) .cc-x-weeknav strong { font-weight: 900; letter-spacing: .01em; }
+#app.theme-y2k :is(.cc-x-stats span, .cc-x-chart figcaption, .cc-x-table th, .cc-s-body h3) { color: #4a0a2a; }
+
+/* 1.4.3: Undo reads as a button (outlined pill at the end of the bar), not as a page tab. */
+html #app #viewTabs #undoActionButton { background: transparent !important; box-shadow: none !important; border-radius: 999px !important;
+  border: 1px dashed color-mix(in srgb, currentColor 45%, transparent) !important; margin-left: 5px; }
+html #app #viewTabs #undoActionButton:not(:disabled):hover { border-style: solid !important; }
+
+/* 1.4.3: Add Session on the Timesheet in every skin (it was only in the newer skins). */
+#app:not(.new-skin) .cc-timesheet-day-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: 0 0 4px; }
+#app:not(.new-skin) .cc-timesheet-day-actions .cc-filter-label { display: none; }
+#app:not(.new-skin) #timesheetAddSession { border: 1px solid rgba(255,255,255,.55); border-radius: 999px; padding: 3px 10px;
+  background: rgba(0,0,0,.35); color: #fff; font: 800 10px/1.2 "Segoe UI", Arial, sans-serif; text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
+#app.theme-y2k #timesheetAddSession { color: #3a071f; background: rgba(255,255,255,.6); border-color: rgba(58,7,31,.4); }
+#app:not(.new-skin) #timesheetAddSession:hover { filter: brightness(1.2); }
+
+/* 1.4.3: clock buttons show clearly what you can press. Buttons you can't press right now are
+ * dimmed in every skin, and the last one you pressed no longer stays tinted as if it were selected.
+ * The suggested next step keeps its highlight. */
+#app button.action:disabled { opacity: .38 !important; filter: grayscale(.55) saturate(.7) !important; }
+#app button.action.cc-action-selected:disabled::before { opacity: 0 !important; }
+#app.theme-minimal button.action.cc-action-selected:disabled {
+  background: var(--cc-surface) !important; border-color: var(--cc-frame) !important; color: var(--cc-text) !important; opacity: .38 !important;
+}
+#app.theme-minimal button.action.cc-action-selected:disabled .cc-icon { filter: brightness(0) !important; opacity: .8 !important; }
+#app.theme-minimal.cc-dark button.action.cc-action-selected:disabled .cc-icon { filter: brightness(0) invert(1) !important; }
+
+/* 1.4.3: Edit shift: break times get the full width so AM/PM is never cut off. "Remove" moves
+ * to its own line under the two times. */
+#app .session-break-row, .session-editor-overlay .session-break-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+.session-editor-overlay .session-break-row .session-remove-break { grid-column: 1 / -1; justify-self: end; }
+.session-editor-overlay .session-break-field input { padding-left: 5px !important; padding-right: 3px !important; letter-spacing: -.01em; }
+
+/* 1.4.3: Clean Minimal Timesheet: the totals strip at the bottom repeats the Clock page, so on the
+ * Timesheet it gives its space to the shift list (about four shifts visible instead of two). */
+#app.theme-minimal.view-timesheet .footer-strip { display: none !important; }
+#app.theme-minimal.view-timesheet .timesheet-view { bottom: 2.3% !important; }
+#app.theme-minimal .timesheet-row { padding: 8px 12px !important; }
+
+/* 1.4.3: the skin gem gets a label: a hover caption in every skin, always shown in Clean Minimal. */
+#app .skin-switcher-wrap::after {
+  content: 'Change skin'; position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; pointer-events: none; font: 600 10px/1 'Segoe UI', Arial, sans-serif; letter-spacing: .02em;
+  padding: 3px 7px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; opacity: 0; transition: opacity .15s;
+}
+#app .skin-switcher-wrap:hover::after, #app .skin-switcher-wrap:focus-within::after { opacity: 1; }
+#app.new-skin .skin-switcher-wrap::after { top: auto; bottom: calc(100% + 2px); }
+#app.theme-minimal .skin-switcher-wrap::after { opacity: 1; position: static; transform: none; margin-top: 4px; background: none; padding: 0;
+  color: var(--cc-muted); font: 500 10.5px/1 var(--cc-font); }
+
+/* Glitter skins paint their buttons into the background art, so dim them with a veil on top. */
+#app:not(.new-skin):not(.theme-minimal) button.action:disabled { opacity: 1 !important; filter: none !important; }
+#app:not(.new-skin):not(.theme-minimal) button.action::after {
+  content: ''; position: absolute; z-index: 3; pointer-events: none; inset: 0; border-radius: 18px;
+  background: rgba(20, 0, 12, .5); opacity: 0; transition: opacity .15s;
+}
+#app:not(.new-skin):not(.theme-minimal) button.action:disabled::after { opacity: 1; }
+#app.theme-y2k button.action::after { inset: -9px -3px -3px; border-radius: 20px; background: rgba(255, 240, 248, .55); }
+#app.theme-goth button.action::after { inset: -11px -3px -3px; border-radius: 12px 20px 12px 20px; }
+#app:not(.new-skin) .cc-timesheet-day-actions { margin: 6px 0 10px !important; position: relative; z-index: 2; }
+#app:not(.new-skin) .timesheet-preview-wrap { grid-template-rows: auto auto minmax(0, 1fr) !important; }
+#app:not(.new-skin) .cc-timesheet-day-actions { margin: 2px 0 4px !important; }
+#app.theme-y2k :is(.cc-x-stats span, .cc-x-chart figcaption, .cc-x-table th, .cc-s-body h3) { color: #4a0a2a !important; }
+/* Remove-my-data is a quiet link in every skin, never a filled button. */
+#app .cc-team-dialog button.cc-team-link { background: none !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important;
+  padding: 4px 0 !important; color: #e0457b !important; font-weight: 600 !important; }
+#app:not(.theme-minimal) .cc-team-dialog button.cc-team-link, #app.theme-minimal-dark .cc-team-dialog button.cc-team-link { color: #ff9bb8 !important; }

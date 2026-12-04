@@ -1,0 +1,163 @@
+/* Cute Clock v1.0.3 — additional skins only. Legacy skin rules remain intact. */
+@font-face { font-family: CC-Digital; src: url('../assets/fonts/DSEG7Classic-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+.theme-future { --cc-accent:#74f5ff; --cc-text:#edfaff; --cc-muted:#aecadf; --cc-frame:#419dc5; --cc-surface:#04101e; --cc-raised:#0a2035; --cc-glow:rgba(26,205,255,.29); --cc-shell:url('../assets/theme-future-shell.png'); --cc-gem:url('../assets/theme-future-gem.png'); }
+.theme-matte { --cc-accent:#f6f6f6; --cc-text:#f6f6f6; --cc-muted:#b7b7b7; --cc-frame:#505050; --cc-surface:#111; --cc-raised:#252525; --cc-glow:transparent; --cc-shell:url('../assets/theme-matte-shell.png'); --cc-gem:url('../assets/theme-matte-gem.png'); }
+#app.new-skin { width:min(540px,calc(100vw - 16px),calc((100vh - 16px) * .6666667)); min-width:0; aspect-ratio:2/3; border-radius:18px; background-image:var(--cc-shell); color:var(--cc-text); font-family:'Arial Narrow','Segoe UI',Arial,sans-serif; container-type:inline-size; }
+.new-skin [hidden] { display:none !important; }
+.new-skin .title, .new-skin .skin-caption, .new-skin .helper-note { display:none !important; }
+.new-skin .top-bar { height:13.5%; }
+.new-skin .window-controls { top:6px !important; right:7px !important; height:24px !important; width:85px !important; gap:4px !important; }
+.new-skin .win-btn { opacity:1 !important; background:var(--cc-surface); color:var(--cc-text); border:1px solid var(--cc-frame); border-radius:5px; font:700 17px/1 Arial; }
+.new-skin .close-hitbox { display:none; }
+.new-skin .view-tabs { left:3.3%; right:3.3%; top:14.1%; width:auto; height:6%; transform:none; padding:3px; gap:2px; grid-template-columns:repeat(5,minmax(0,1fr)) !important; border-radius:10px; border:1px solid var(--cc-frame); background:var(--cc-surface); box-shadow:0 0 8px var(--cc-glow); }
+.new-skin .view-tab { padding:4px 2px !important; min-width:0; border-radius:6px; color:var(--cc-text); text-transform:none; letter-spacing:0; font:700 clamp(9px,2.6cqw,14px)/1 'Arial Narrow','Segoe UI',sans-serif !important; display:flex; gap:4px; align-items:center; justify-content:center; }
+.new-skin .view-tab.active { color:var(--cc-text); border:1px solid var(--cc-accent); background:var(--cc-raised); box-shadow:inset 0 0 10px var(--cc-glow),0 0 6px var(--cc-glow); }
+.new-skin .view-tab:disabled { color:var(--cc-muted); opacity:.62; }
+.new-skin #undoActionButton { color:var(--cc-text) !important; text-shadow:none !important; }
+.cc-icon { display:inline-block; width:22px; height:22px; flex:0 0 auto; object-fit:contain; }
+.new-skin .view-tab .cc-icon { width:16px; height:16px; }
+#app:not(.new-skin) .view-tab .cc-icon { display:none; }
+.cc-new-undo-label { display:none; }
+.new-skin .cc-legacy-undo-label { display:none; }
+.new-skin .cc-new-undo-label { display:inline; }
+.new-skin .main-grid { inset:21.5% 3.3% 33%; display:grid; grid-template-columns:34% minmax(0,1fr); gap:10px; }
+.new-skin .stack { position:relative; inset:auto; display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); gap:10px; }
+.new-skin .mini-panel { position:relative; inset:auto; width:auto; height:auto; padding:10px !important; text-align:center; border-radius:15px; border:1px solid var(--cc-frame); background:var(--cc-surface); box-shadow:inset 0 0 12px var(--cc-glow),0 2px 5px #0009; gap:9px !important; }
+.new-skin .mini-panel::before,.new-skin .mini-panel::after,.new-skin .timer-panel::before,.new-skin .timer-panel::after { display:none; }
+.new-skin .mini-label { color:var(--cc-text); font-size:clamp(9px,2.4cqw,13px) !important; font-weight:700; letter-spacing:0; text-shadow:none; }
+.new-skin .money { color:var(--cc-accent); font-size:clamp(24px,7.2cqw,39px) !important; line-height:1; letter-spacing:-.04em; text-shadow:0 0 10px var(--cc-glow); }
+.new-skin .rate-row { font-size:clamp(22px,6.3cqw,34px); justify-content:center; gap:1px; }
+.new-skin .rate-row span,.new-skin #hourlyRate { color:var(--cc-text); text-shadow:none; }
+.new-skin #hourlyRate { width:3.6em; font-size:1em !important; text-align:left; appearance:textfield; }
+.new-skin #hourlyRate::-webkit-inner-spin-button { appearance:none; }
+.new-skin .break-title-row { justify-content:center; }
+.new-skin .pill-status { display:none; }
+.new-skin .break-time { font:700 clamp(15px,4.1cqw,22px)/1.2 'Consolas',monospace !important; color:var(--cc-accent); letter-spacing:-.04em; text-shadow:none; }
+.new-skin .timer-wrap { position:relative; inset:auto; width:auto; height:auto; }
+.new-skin .timer-panel { position:relative; inset:0; width:100%; height:100%; border:1px solid var(--cc-frame); border-radius:20px; background:var(--cc-surface); box-shadow:inset 0 0 20px var(--cc-glow),0 2px 5px #0009; display:flex; flex-direction:column; justify-content:center; gap:24px; padding:15px 5px 75px; }
+.new-skin .timer-labels { grid-template-columns:repeat(3,1fr); width:90%; font-size:clamp(10px,4cqw,14px); color:var(--cc-text); }
+.new-skin .dot-heart { display:none; }
+.new-skin #mainTimer { font:700 clamp(25px,17.5cqw,54px)/1.3 CC-Digital,'Consolas',monospace; letter-spacing:-.065em; color:var(--cc-accent); text-shadow:0 0 13px var(--cc-glow); }
+.theme-matte #mainTimer { font-family:'Arial Narrow','Liberation Sans Narrow',Arial,sans-serif; font-size:clamp(32px,19cqw,62px); font-weight:800; letter-spacing:-.065em; text-shadow:none; }
+.new-skin .status-line { display:block; color:var(--cc-accent); font-size:clamp(10px,3.5cqw,15px); max-width:90%; text-align:center; }
+.new-skin .skin-switcher-wrap { left:50% !important; top:auto !important; bottom:4%; transform:translateX(-50%); }
+.new-skin .skin-switcher { width:60px !important; height:60px !important; border:0 !important; border-radius:0; background:var(--cc-gem) center/contain no-repeat; box-shadow:none !important; }
+.new-skin .skin-switcher::before,.new-skin .skin-switcher::after { display:none; }
+.new-skin .button-row { left:3.3%; right:3.3%; top:69.2%; width:auto; height:16.8%; gap:8px; }
+.new-skin button.action { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:15px; opacity:1; color:var(--cc-text); background:var(--cc-raised); border:1px solid var(--cc-frame); border-radius:16px; box-shadow:inset 0 0 12px var(--cc-glow),0 3px 8px #0008; }
+.new-skin .button-icon,.new-skin .button-label { opacity:1; color:var(--cc-text); }
+.new-skin .button-icon .cc-icon { width:clamp(26px,8cqw,43px); height:clamp(26px,8cqw,43px); }
+.new-skin .button-label { font-size:clamp(9px,2.6cqw,14px); font-weight:750; text-transform:uppercase; white-space:nowrap; }
+.new-skin button.action:disabled { opacity:.68; }
+.new-skin button.action.cc-action-selected { opacity:1; outline:2px solid var(--cc-accent) !important; outline-offset:-3px; box-shadow:inset 0 0 13px var(--cc-glow),0 0 12px var(--cc-glow) !important; }
+.new-skin button.action::before { display:none !important; }
+.new-skin .footer-strip { left:3.3%; right:3.3%; bottom:3.3%; top:auto; width:auto; height:8.2%; padding:5px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; color:var(--cc-text); background:var(--cc-surface); border:1px solid var(--cc-frame); box-shadow:inset 0 0 12px var(--cc-glow); border-radius:12px; text-shadow:none; }
+.new-skin .footer-strip .divider,.new-skin #modeFooter { display:none; }
+.cc-footer-today { display:none; }
+.new-skin .footer-label { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:clamp(8px,2.1cqw,12px); font-weight:650; color:var(--cc-muted); letter-spacing:0; text-shadow:none; }
+.new-skin .footer-strip .value { margin:0; color:var(--cc-text); font:700 clamp(11px,3.2cqw,17px)/1 'Consolas',monospace; }
+.new-skin #dailyTotalCounter { display:none !important; }
+.new-skin .monthly-view,.new-skin .taxes-view,.new-skin .timesheet-view { top:21.5%; left:3.3%; right:3.3%; bottom:12.8%; padding:12px; border:1px solid var(--cc-frame); border-radius:15px; background:var(--cc-surface); color:var(--cc-text); box-shadow:inset 0 0 18px var(--cc-glow); gap:9px; }
+.new-skin :is(.monthly-eyebrow,.taxes-eyebrow,.timesheet-eyebrow) { color:var(--cc-muted); }
+.new-skin :is(.monthly-header h2,.taxes-header h2,.timesheet-header h2,.session-history-title,.tax-daily-title,.timesheet-preview-title) { color:var(--cc-text); text-shadow:none; }
+.new-skin :is(.monthly-card,.tax-card,.timesheet-card,.session-row,.tax-day-row,.timesheet-row,.empty-history,.tax-empty,.timesheet-empty,.tax-rate-setting,.storage-note,.taxes-estimate-note,.timesheet-saved-note) { background:var(--cc-raised); border-color:var(--cc-frame); color:var(--cc-text); box-shadow:none; }
+.new-skin :is(.monthly-card-label,.tax-card-label,.timesheet-card-label,.tax-rate-setting label,.timesheet-field label,.session-window,.session-metrics,.tax-day-metrics,.timesheet-row-metrics,.session-count-note) { color:var(--cc-muted); text-shadow:none; }
+.new-skin :is(.monthly-card-value,.tax-card-value,.timesheet-card-value,.session-date,.tax-day-date,.tax-day-reserve,.timesheet-row-head,.tax-footnote,.timesheet-status,.month-label) { color:var(--cc-text); text-shadow:none; }
+.new-skin :is(.month-nav-btn,.session-edit-button,.session-delete-button,.timesheet-session-edit-button,.timesheet-download,.session-editor-action,.auto-email-action,.auto-email-small-button,.session-add-break,.session-remove-break,.cc-plain-button) { color:var(--cc-text); background:var(--cc-raised); border:1px solid var(--cc-frame); box-shadow:none; text-shadow:none; }
+.new-skin :is(input,select) { color:var(--cc-text); background:var(--cc-surface); border-color:var(--cc-frame); text-shadow:none; box-shadow:none; accent-color:var(--cc-accent); }
+.new-skin #taxReserveRate { color:var(--cc-text); background:var(--cc-surface); border-color:var(--cc-frame); text-shadow:none; box-shadow:none; }
+.new-skin :is(input,button):focus-visible { outline:2px solid var(--cc-accent); outline-offset:2px; }
+.new-skin input::-webkit-calendar-picker-indicator { filter:invert(1); }
+.new-skin .timesheet-form { gap:7px; }
+.new-skin .timesheet-preview-wrap { grid-template-rows:auto auto minmax(0,1fr); min-height:0; }
+.new-skin .timesheet-field-wide { grid-column:auto; }
+.new-skin .timesheet-card { min-height:49px; }
+.new-skin .timesheet-download { min-width:0; padding:6px 4px; font-size:clamp(9px,2.2cqw,12px); }
+.new-skin .timesheet-actions { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+.new-skin :is(.session-editor-overlay,.auto-email-overlay) { background:#000b; }
+.new-skin :is(.session-editor-dialog,.auto-email-dialog) { border-color:var(--cc-frame); background:var(--cc-surface); color:var(--cc-text); box-shadow:0 10px 40px #000a; }
+.new-skin :is(.session-editor-header h2,.auto-email-header h2,.session-breaks-title,.auto-email-status-title,.auto-email-route-value,.session-editor-summary-value) { color:var(--cc-text); text-shadow:none; }
+.new-skin :is(.session-editor-eyebrow,.session-editor-intro,.session-editor-field label,.session-break-field label,.session-editor-summary-label,.session-editor-error,.session-break-empty,.session-editor-live-note,.auto-email-eyebrow,.auto-email-status-sub,.auto-email-route-label,.auto-email-help,.auto-email-schedule,.auto-email-field label,.auto-email-message) { color:var(--cc-muted); text-shadow:none; }
+.new-skin :is(.session-editor-breaks,.session-break-row,.session-editor-summary-card,.auto-email-status-card,.auto-email-route) { background:var(--cc-raised); border-color:var(--cc-frame); }
+.new-skin :is(.undo-toast,.session-delete-toast,.session-edit-toast) { color:var(--cc-text); background:var(--cc-surface); border-color:var(--cc-accent); box-shadow:0 0 10px var(--cc-glow); }
+
+/* The approved calendar is available in the two added skins. */
+.cc-calendar { display:none; }
+#app.new-skin.view-monthly:not(.calendar-detail) .monthly-view { visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
+#app.new-skin.view-monthly:not(.calendar-detail) .footer-strip { display:none; }
+#app.new-skin.view-monthly:not(.calendar-detail) .cc-calendar { display:grid; }
+.cc-calendar { position:absolute; left:3.3%; right:3.3%; top:21.5%; bottom:3.3%; z-index:72; grid-template-rows:minmax(0,1fr) 23% 12%; gap:10px; }
+.cc-calendar-main { display:grid; grid-template-columns:34% minmax(0,1fr); gap:10px; min-height:0; }
+.cc-calendar-metrics { display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); gap:10px; min-height:0; }
+.cc-metric,.cc-calendar-panel,.cc-calendar-footer,.cc-calendar-action { border:1px solid var(--cc-frame); border-radius:16px; background:var(--cc-surface); box-shadow:inset 0 0 14px var(--cc-glow),0 3px 8px #0006; }
+.cc-metric { padding:8px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px; text-align:center; min-width:0; }
+.cc-metric .cc-icon { width:26px; height:26px; color:var(--cc-accent); }
+.cc-metric-label { color:var(--cc-muted); text-transform:uppercase; font-size:clamp(9px,2.5cqw,13px); line-height:1.2; }
+.cc-metric-value { color:var(--cc-text); font-size:clamp(23px,6.5cqw,36px); line-height:1.05; font-weight:800; letter-spacing:-.04em; white-space:nowrap; }
+.cc-calendar-panel { padding:12px 8px 5px; display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0; min-height:0; }
+.cc-calendar-eyebrow { font-size:clamp(10px,3.1cqw,16px); text-transform:uppercase; color:var(--cc-text); font-weight:700; }
+.cc-calendar-navigation { width:100%; display:grid; grid-template-columns:28px 1fr 28px; gap:3px; align-items:center; }
+.cc-calendar-title { font-size:clamp(12px,3.5cqw,20px); line-height:1.15; font-weight:800; text-align:center; }
+.cc-calendar-navigation button { border:0; color:var(--cc-accent); background:transparent; padding:3px; cursor:pointer; }
+.cc-calendar-navigation button:disabled { opacity:.25; cursor:default; }
+.cc-calendar-weekdays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); width:100%; font-size:clamp(8px,2.3cqw,12px); text-align:center; color:var(--cc-muted); }
+.cc-calendar-grid { flex:1; min-height:0; width:100%; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:repeat(6,minmax(0,1fr)); gap:3px; }
+.cc-calendar-day { min-width:0; min-height:0; position:relative; display:flex; align-items:center; justify-content:center; border:1px solid var(--cc-frame); border-radius:4px; background:var(--cc-surface); color:var(--cc-text); font:650 clamp(12px,3.4cqw,20px)/1 'Arial Narrow','Segoe UI',sans-serif; padding:0; cursor:pointer; }
+.cc-calendar-day.outside { opacity:.25; cursor:default; }
+.cc-calendar-day.has-work::after { content:''; width:4px; height:4px; border-radius:50%; background:var(--cc-accent); position:absolute; bottom:3px; left:calc(50% - 2px); }
+.cc-calendar-day.today { border-color:var(--cc-accent); }
+.cc-calendar-day[aria-selected=true] { background:var(--cc-raised); outline:2px solid var(--cc-accent); outline-offset:-2px; box-shadow:0 0 9px var(--cc-glow); }
+.cc-calendar-gem { flex:0 0 35px; width:42px; height:35px; border:0; background:var(--cc-gem) center/contain no-repeat; cursor:pointer; }
+.cc-calendar-actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.cc-calendar-action { min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px; padding:8px 3px; color:var(--cc-text); font:750 clamp(9px,2.5cqw,14px)/1.1 'Arial Narrow','Segoe UI',sans-serif; text-transform:uppercase; cursor:pointer; }
+.cc-calendar-action .cc-icon { width:clamp(28px,8cqw,44px); height:clamp(28px,8cqw,44px); }
+.cc-calendar-action:disabled { opacity:.4; cursor:not-allowed; }
+.cc-calendar-action:hover:not(:disabled) { border-color:var(--cc-accent); background:var(--cc-raised); }
+.cc-calendar-footer { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:7px 4px; align-items:center; text-align:center; }
+.cc-calendar-footer span { display:flex; flex-direction:column; gap:6px; min-width:0; font-size:clamp(8px,2.2cqw,12px); color:var(--cc-muted); text-transform:uppercase; }
+.cc-calendar-footer strong { font-size:clamp(15px,4.8cqw,25px); color:var(--cc-text); letter-spacing:-.04em; white-space:nowrap; }
+.cc-calendar-back { display:none; }
+.new-skin.calendar-detail .cc-calendar-back { display:block; }
+.cc-plain-button { padding:5px 8px; border-radius:7px; cursor:pointer; font:700 11px/1.2 'Segoe UI',sans-serif; }
+.cc-timesheet-day-actions { display:none; }
+.new-skin .cc-timesheet-day-actions { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px; }
+.cc-filter-label { color:var(--cc-muted); font-size:11px; }
+.cc-clear-dialog { position:absolute; inset:0; z-index:550; display:flex; align-items:center; justify-content:center; padding:20px; background:#000c; }
+.cc-clear-dialog[hidden] { display:none; }
+.cc-clear-card { width:100%; max-width:390px; padding:20px; border-radius:15px; border:1px solid var(--cc-frame); color:var(--cc-text); background:var(--cc-surface); }
+.cc-clear-card h2 { font-size:22px; margin:0 0 12px; }
+.cc-clear-card p { font-size:14px; line-height:1.5; margin:0 0 18px; }
+.cc-clear-card .cc-dialog-actions { display:flex; justify-content:flex-end; gap:10px; }
+.cc-clear-card button { min-height:38px; min-width:90px; }
+.cc-calendar-notice { display:none; }
+.new-skin .session-editor-dialog { max-height:94%; overflow:auto; }
+.new-skin .auto-email-dialog { max-height:94%; overflow:auto; }
+
+/* Matching mini widget without changing the existing Electron window controls. */
+body.corner-mode #app.new-skin { width:100vw; height:100vh; aspect-ratio:auto; padding:5px; background:none; }
+body.corner-mode .new-skin .cc-calendar { display:none !important; }
+body.corner-mode .new-skin .corner-mini { border:1px solid var(--cc-frame) !important; background:var(--cc-surface) !important; box-shadow:inset 0 0 12px var(--cc-glow),0 5px 20px #0007 !important; padding:6px; gap:5px; }
+body.corner-mode .new-skin .corner-mini-top { background:var(--cc-raised) !important; border-color:var(--cc-frame) !important; box-shadow:none !important; }
+body.corner-mode .new-skin .corner-mini-top::before,body.corner-mode .new-skin .corner-mini-top::after,body.corner-mode .new-skin .corner-mini-readout::before,body.corner-mode .new-skin .corner-mini-readout::after { display:none; }
+body.corner-mode .new-skin .corner-mini-title { color:var(--cc-accent) !important; font-family:'Segoe UI',sans-serif !important; text-shadow:0 0 6px var(--cc-glow) !important; padding:0 !important; }
+body.corner-mode .theme-matte .corner-mini-title { font-family:Georgia,serif !important; }
+body.corner-mode .new-skin .corner-mini-readout { min-height:74px; background:var(--cc-surface) !important; border:1px solid var(--cc-frame) !important; box-shadow:inset 0 0 12px var(--cc-glow) !important; border-radius:10px; }
+body.corner-mode .new-skin .corner-timer { font:700 31px/1.2 CC-Digital,'Consolas',monospace; color:var(--cc-accent) !important; text-shadow:0 0 10px var(--cc-glow); letter-spacing:-.07em; }
+body.corner-mode .theme-matte .corner-timer { font:800 38px/1 'Arial Narrow',Arial,sans-serif; }
+body.corner-mode .new-skin .corner-status { color:var(--cc-muted) !important; font-size:11px; }
+body.corner-mode .new-skin .corner-chip,body.corner-mode .new-skin .mini-control { background:var(--cc-raised) !important; color:var(--cc-text) !important; border-color:var(--cc-frame) !important; box-shadow:none !important; }
+body.corner-mode .new-skin .corner-gem-small { width:28px; height:28px; border:0; background:var(--cc-gem) center/contain no-repeat; box-shadow:none; }
+body.corner-mode .new-skin .corner-gem-small::before,body.corner-mode .new-skin .corner-gem-small::after { display:none; }
+@media (max-height:745px),(max-width:455px) {
+  .new-skin .mini-panel { padding:7px !important; gap:5px !important; }
+  .new-skin .main-grid,.new-skin .stack { gap:6px; }
+  .new-skin .timer-panel { gap:15px; padding-bottom:60px; }
+  .new-skin .skin-switcher { width:45px !important; height:45px !important; }
+  .cc-calendar,.cc-calendar-main,.cc-calendar-metrics { gap:6px; }
+  .cc-calendar-panel { padding:8px 5px 3px; gap:6px; }
+  .cc-calendar-actions { gap:5px; }
+  .new-skin .timesheet-view,.new-skin .taxes-view,.new-skin .monthly-view { padding:8px; gap:6px; }
+  .new-skin .timesheet-card { min-height:38px; }
+  .new-skin .timesheet-field input { height:27px; font-size:11px; }
+  .new-skin .timesheet-download { min-height:29px; }
+}

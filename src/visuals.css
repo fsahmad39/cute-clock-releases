@@ -1,0 +1,76 @@
+/* Cute Clock 1.4.3 visuals: coffee cup, mascot, month heat map (see visuals.js). */
+#app { --heat: var(--x-accent, #ff4fa3); }
+#app.new-skin { --heat: var(--cc-accent); }
+
+/* ---------- Clock page art slot (top of the timer box) ---------- */
+.cc-timer-art { display: none; justify-items: center; gap: 4px; pointer-events: none; }
+.cc-timer-art[data-show="mascot"], .cc-timer-art[data-show="cup"] { display: grid; }
+.cc-timer-art > * { display: none; }
+.cc-timer-art[data-show="mascot"] .cc-art-mascot { display: block; width: clamp(38px, 15cqw, 64px); height: auto;
+  animation: cc-bob 3.2s ease-in-out infinite; filter: drop-shadow(0 3px 6px rgba(0,0,0,.25)); }
+.cc-timer-art[data-show="cup"] .cc-art-cup { display: grid; justify-items: center; gap: 2px; }
+.cc-art-cup svg { width: clamp(42px, 16cqw, 68px); height: auto; overflow: visible; }
+.cc-cup-line { stroke: currentColor; }
+.cc-cup-bg { fill: rgba(255,255,255,.06); }
+.cc-cup-fill { fill: #b9773f; transition: y .8s ease, height .8s ease; }
+.cc-steam { stroke: currentColor; opacity: .55; }
+.cc-steam path { animation: cc-steam 2.4s ease-in-out infinite; }
+.cc-steam path:nth-child(2) { animation-delay: .5s; }
+.cc-steam path:nth-child(3) { animation-delay: 1s; }
+.cc-art-cup { color: #ffd0e6; }
+.cc-cup-text { font: 700 11px/1.2 'Segoe UI', Arial, sans-serif; letter-spacing: .02em; color: currentColor; white-space: nowrap; }
+.cc-timer-art.over .cc-cup-fill { fill: #e0457b; }
+.cc-timer-art.over .cc-cup-text { color: #ff8fb6; }
+.cc-timer-art.over .cc-art-cup svg { animation: cc-wiggle 1.6s ease-in-out infinite; }
+
+/* skin colours */
+#app.new-skin .cc-art-cup { color: var(--cc-text); }
+#app.theme-minimal .cc-art-cup { color: var(--cc-text); }
+#app.theme-minimal .cc-cup-bg { fill: var(--cc-raised); }
+#app.theme-minimal .cc-cup-text { font: 500 11.5px/1.2 var(--cc-font); color: var(--cc-muted); }
+#app.theme-minimal .cc-timer-art.over .cc-cup-text { color: var(--cc-accent-strong, #c2366f); }
+body.corner-mode .cc-timer-art { display: none !important; }
+
+@keyframes cc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes cc-steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes cc-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cc-timer-art *, .cc-timer-art { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Mascot on empty lists ---------- */
+.cc-has-mascot { display: grid !important; justify-items: center; gap: 6px; text-align: center; }
+.cc-empty-mascot { width: 56px; height: auto; opacity: .95; filter: drop-shadow(0 2px 4px rgba(0,0,0,.2)); }
+.cc-x-insight.cc-has-mascot .cc-empty-mascot { width: 48px; }
+
+/* ---------- Heat map: calendar in the newer skins ---------- */
+#app.new-skin .cc-calendar-day[data-heat="1"] { background: color-mix(in srgb, var(--heat) 16%, var(--cc-surface)); }
+#app.new-skin .cc-calendar-day[data-heat="2"] { background: color-mix(in srgb, var(--heat) 34%, var(--cc-surface)); }
+#app.new-skin .cc-calendar-day[data-heat="3"] { background: color-mix(in srgb, var(--heat) 55%, var(--cc-surface)); }
+#app.new-skin .cc-calendar-day[data-heat="4"] { background: color-mix(in srgb, var(--heat) 80%, var(--cc-surface)); color: #fff; }
+#app.new-skin .cc-calendar-day[data-heat="4"].has-work::after { background: #fff; }
+#app.new-skin .cc-calendar-day[aria-selected="true"][data-heat] { outline: 2px solid var(--cc-text); outline-offset: -2px; }
+
+/* ---------- Heat map: one-row strip on the Month page (glitter skins) ---------- */
+.cc-heat { display: none; }
+#app:not(.new-skin) #monthlyView .monthly-content { grid-template-rows: auto auto minmax(0, 1fr) !important; }
+#app:not(.new-skin) .cc-heat { display: grid; gap: 4px; padding: 7px 9px 6px; border-radius: 12px;
+  border: 1px solid rgba(255, 169, 220, .45); background: rgba(0, 0, 0, .45); }
+.cc-heat-head { display: flex; justify-content: space-between; align-items: center;
+  font: 800 9.5px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: #ffb3d6; }
+.cc-heat-key { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; letter-spacing: .02em; text-transform: none; opacity: .85; }
+.cc-heat-key i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.cc-heat-row { display: grid; grid-template-columns: repeat(var(--days, 31), minmax(0, 1fr)); gap: 2px; }
+.cc-heat-row span { position: relative; height: 15px; border-radius: 3px; }
+.cc-heat-row span b { position: absolute; top: 17px; left: 50%; transform: translateX(-50%);
+  font: 700 8px/1 "Segoe UI", Arial, sans-serif; color: #f5c6dd; }
+.cc-heat-row { padding-bottom: 10px; }
+.cc-heat-row span.today { outline: 1.5px solid #fff; outline-offset: 0; }
+:is(.cc-heat-row span, .cc-heat-key i)[data-heat="0"] { background: rgba(255, 255, 255, .08); }
+:is(.cc-heat-row span, .cc-heat-key i)[data-heat="1"] { background: color-mix(in srgb, var(--heat) 30%, transparent); }
+:is(.cc-heat-row span, .cc-heat-key i)[data-heat="2"] { background: color-mix(in srgb, var(--heat) 52%, transparent); }
+:is(.cc-heat-row span, .cc-heat-key i)[data-heat="3"] { background: color-mix(in srgb, var(--heat) 76%, transparent); }
+:is(.cc-heat-row span, .cc-heat-key i)[data-heat="4"] { background: var(--heat); box-shadow: 0 0 6px color-mix(in srgb, var(--heat) 60%, transparent); }
+#app.theme-y2k .cc-heat { background: rgba(255, 255, 255, .5); border-color: rgba(58, 7, 31, .3); }
+#app.theme-y2k .cc-heat-head, #app.theme-y2k .cc-heat-row span b { color: #4a0a2a; }
+#app.theme-y2k :is(.cc-heat-row span, .cc-heat-key i)[data-heat="0"] { background: rgba(58, 7, 31, .1); }

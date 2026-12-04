@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 120 120">
+  <!-- Simplified "Alarm buddy" for 16-24 px: no legs or blush, bigger features. -->
+  <rect x="0" y="0" width="120" height="120" rx="24" fill="#ffd6e7"/>
+  <circle cx="28" cy="28" r="17" fill="#ff4f93"/>
+  <circle cx="92" cy="28" r="17" fill="#ff4f93"/>
+  <circle cx="60" cy="64" r="48" fill="#ff4f93"/>
+  <circle cx="60" cy="64" r="35" fill="#ffffff"/>
+  <circle cx="47" cy="58" r="7" fill="#4a2a3a"/>
+  <circle cx="73" cy="58" r="7" fill="#4a2a3a"/>
+  <path d="M48 74 Q60 86 72 74" fill="none" stroke="#4a2a3a" stroke-width="7" stroke-linecap="round"/>
+</svg>

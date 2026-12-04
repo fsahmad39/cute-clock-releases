@@ -1,0 +1,57 @@
+/* Added account controls only. Existing clock panels, themes and widget rules are unchanged. */
+#app.cc-has-team #viewTabs {
+  left:2.6%; right:2.6%; width:auto; transform:none;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1.8fr) minmax(0,1.1fr) minmax(0,1fr) !important;
+  gap:3px !important; padding:2px;
+  container-type:inline-size;
+}
+#app.cc-has-team #viewTabs .view-tab {
+  min-width:0; margin:0; padding:3px 2px !important;
+  font-size:clamp(11px,2.9cqw,14px) !important;
+  letter-spacing:0 !important; line-height:1.1; white-space:nowrap;
+  display:flex; align-items:center; justify-content:center; gap:3px;
+}
+#app.cc-has-team #viewTabs .cc-icon { width:clamp(10px,3cqw,14px); height:clamp(10px,3cqw,14px); }
+#teamAccountButton { min-width:0; display:flex; justify-content:center; overflow:hidden; }
+/* The full account name remains in the Team dialog and the button tooltip. */
+#teamAccountButton small { display:none; }
+#app.cc-has-team #undoActionButton::before { display:none; }
+#teamAccountButton[data-pending="true"] small { color:#ffd492; }
+.cc-team-overlay { position:fixed; inset:0; z-index:100000; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(0,0,0,.87); -webkit-app-region:no-drag; }
+.cc-team-overlay[hidden], .cc-team-dialog [hidden] { display:none !important; }
+.cc-team-dialog { --team-accent:var(--cc-accent,var(--hot-pink,#ff8dc7)); box-sizing:border-box; width:min(100%,480px); max-height:94vh; overflow:auto; padding:20px; border:1px solid var(--team-accent); border-radius:20px; background:#101015; color:#f5f4fa; box-shadow:0 15px 60px #000b; font:13px/1.5 'Segoe UI',Arial,sans-serif; text-align:left; }
+.theme-goth .cc-team-dialog { --team-accent:#d5a1ff; }
+.cc-team-dialog * { box-sizing:border-box; }
+.cc-team-heading { display:flex; gap:12px; justify-content:space-between; align-items:flex-start; }
+.cc-team-heading small { color:var(--team-accent); font-size:10px; letter-spacing:2px; }
+.cc-team-dialog h2 { margin:2px 0 10px; font-size:22px; line-height:1.2; font-weight:650; }
+.cc-team-dialog h3 { margin:0 0 7px; font-size:16px; color:var(--team-accent); }
+.cc-team-dialog h4 { margin:0 0 8px; font-size:12px; }
+.cc-team-dialog p { margin:7px 0 12px; overflow-wrap:anywhere; }
+.cc-team-dialog section:not(.cc-team-dialog) { margin-top:18px; padding-top:16px; border-top:1px solid #ffffff24; }
+.cc-team-dialog label { display:block; margin:12px 0; font-size:12px; font-weight:600; }
+.cc-team-dialog input { width:100%; height:40px; margin-top:5px; padding:8px 10px; border:1px solid #ffffff38; border-radius:9px; background:#202027; color:#fff; font:14px 'Segoe UI',Arial,sans-serif; }
+.cc-team-dialog input:focus { outline:2px solid var(--team-accent); outline-offset:1px; }
+.cc-team-dialog button { min-height:36px; padding:8px 12px; border:1px solid var(--team-accent); border-radius:9px; background:var(--team-accent); color:#101015; cursor:pointer; font:650 12px/1.3 'Segoe UI',Arial,sans-serif; }
+.cc-team-dialog button.cc-team-secondary { background:transparent; color:#f5f4fa; border-color:#ffffff42; }
+.cc-team-dialog button:disabled { opacity:.45; cursor:default; }
+.cc-team-dialog button:focus-visible { outline:2px solid white; outline-offset:3px; }
+#ccTeamClose { min-height:30px; padding:2px 8px; background:transparent; color:#fff; border-color:transparent; font-size:24px; line-height:1; }
+#ccTeamLogin, #ccTeamJoinToggle { display:block; width:100%; margin-top:10px; }
+.cc-team-notice { padding:10px; border:1px solid #ffffff24; border-radius:9px; background:#ffffff08; }
+.cc-team-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+.cc-team-muted { color:#b9b6c9; font-size:11px; }
+.cc-team-who { font-size:15px; font-weight:600; }
+.cc-team-comparison { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.cc-team-comparison>div { padding:10px; border:1px solid #ffffff30; border-radius:10px; background:#ffffff06; }
+.cc-team-comparison p { font-size:11px; }
+.cc-team-member { display:flex; gap:10px; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #ffffff22; }
+.cc-team-member span { min-width:0; overflow-wrap:anywhere; }
+#ccTeamQuit { margin-top:18px; }
+@media(max-width:440px) { .cc-team-dialog { padding:15px; } .cc-team-comparison { grid-template-columns:1fr; } }
+.cc-team-toast { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:100001; display:flex; align-items:center; gap:12px; max-width:min(92vw,460px); padding:10px 12px 10px 16px; border:1px solid var(--cc-accent,var(--hot-pink,#ff8dc7)); border-radius:14px; background:#101015; color:#f5f4fa; box-shadow:0 8px 30px #0008; font:13px/1.45 'Segoe UI',Arial,sans-serif; -webkit-app-region:no-drag; }
+.cc-team-toast button { flex:none; padding:4px 12px; border:0; border-radius:999px; background:var(--cc-accent,var(--hot-pink,#ff8dc7)); color:#101015; font:600 12px 'Segoe UI',Arial,sans-serif; cursor:pointer; }
+/* 1.4.3: quiet "remove my data" link under the account buttons */
+.cc-team-dialog button.cc-team-link { display:block; margin:10px 0 0; padding:4px 0; min-height:0; background:none; border:0;
+  color:#ff9bb8; font-size:12px; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.cc-team-dialog button.cc-team-link:hover { color:#ffc2d3; }

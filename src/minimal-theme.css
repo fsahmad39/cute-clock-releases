@@ -1,0 +1,454 @@
+/* Cute Clock 1.3.0 — "Clean Minimal" skin (theme index 5, the default look).
+ * Builds on the shared .new-skin layout in new-themes.css: light neutral surfaces,
+ * one rose accent, system type, sentence-case labels, tabular numbers. */
+
+.theme-minimal {
+  --cc-accent: #e0457b;
+  --cc-accent-strong: #c9346a;
+  --cc-accent-soft: #fdeef3;
+  --cc-text: #18181b;
+  --cc-muted: #71717a;
+  --cc-faint: #a1a1aa;
+  --cc-frame: #e4e4e7;
+  --cc-surface: #ffffff;
+  --cc-raised: #f4f4f5;
+  --cc-glow: transparent;
+  --cc-shell: none;
+  --cc-gem: none;
+  --cc-font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --cc-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- Window shell ---------- */
+#app.theme-minimal {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-frame);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(24, 24, 27, .14), 0 1px 3px rgba(24, 24, 27, .08);
+  font-family: var(--cc-font);
+  color: var(--cc-text);
+  -webkit-font-smoothing: antialiased;
+}
+.theme-minimal *, .theme-minimal *::before, .theme-minimal *::after { text-shadow: none !important; }
+.theme-minimal :is(.monthly-card-value, .tax-card-value, .timesheet-card-value, .money, #mainTimer,
+  .break-time, .cc-metric-value, .cc-calendar-footer strong, .footer-strip .value, .corner-timer,
+  .corner-chip, #hourlyRate, .session-metrics, .tax-day-metrics, .timesheet-row-metrics) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header: small wordmark left, quiet window controls right. */
+.theme-minimal .top-bar { height: 9%; }
+#app.theme-minimal .title {
+  display: flex !important; align-items: center; gap: 8px;
+  position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
+  margin: 0; padding: 0; width: auto; height: auto;
+  font: 600 17px/1 var(--cc-display); letter-spacing: -.01em; color: var(--cc-text);
+  background: none; -webkit-text-fill-color: currentColor; filter: none;
+}
+.theme-minimal .title .heart { display: none; }
+.theme-minimal .title::before {
+  content: ''; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--cc-accent); box-shadow: 0 0 0 3px var(--cc-accent-soft);
+}
+.theme-minimal .window-controls { top: 50% !important; transform: translateY(-50%); right: 14px !important; width: auto !important; gap: 2px !important; }
+.theme-minimal .win-btn {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  background: transparent !important; border: 0 !important; border-radius: 8px !important;
+  color: var(--cc-muted) !important; font: 400 16px/1 var(--cc-font) !important; box-shadow: none !important;
+}
+.theme-minimal .win-btn:hover { background: var(--cc-raised) !important; color: var(--cc-text) !important; }
+.theme-minimal #closeButton:hover { background: #fee2e2 !important; color: #b91c1c !important; }
+
+/* Tabs: segmented control. */
+.theme-minimal .view-tabs {
+  top: 9.5%; height: 5.6%; left: 22px; right: 22px; padding: 3px; gap: 2px;
+  background: var(--cc-raised); border: 0; border-radius: 10px; box-shadow: none;
+}
+.theme-minimal .view-tab {
+  color: var(--cc-muted); border: 0 !important; border-radius: 8px;
+  font: 500 13px/1 var(--cc-font) !important; gap: 6px;
+}
+.theme-minimal .view-tab:hover:not(:disabled) { color: var(--cc-text); }
+.theme-minimal .view-tab.active {
+  color: var(--cc-text); background: var(--cc-surface);
+  box-shadow: 0 1px 2px rgba(24, 24, 27, .08), 0 1px 1px rgba(24, 24, 27, .04);
+}
+.theme-minimal .view-tab .cc-icon { width: 15px; height: 15px; filter: brightness(0); opacity: .55; }
+.theme-minimal .view-tab.active .cc-icon { opacity: .85; }
+.theme-minimal #undoActionButton { color: var(--cc-muted) !important; }
+.theme-minimal #undoActionButton:disabled { opacity: .45; }
+
+/* ---------- Clock view ---------- */
+.theme-minimal .main-grid { inset: 17% 22px 28.6%; gap: 12px; }
+.theme-minimal .stack { gap: 12px; }
+.theme-minimal .mini-panel, .theme-minimal .timer-panel {
+  background: var(--cc-surface); border: 1px solid var(--cc-frame); border-radius: 14px;
+  box-shadow: none; text-align: left; align-items: flex-start; padding: 14px 16px !important;
+}
+.theme-minimal .mini-panel { justify-content: center; justify-items: start; gap: 6px !important; }
+.theme-minimal .mini-panel {
+  grid-template-columns: minmax(0, 1fr); justify-content: stretch !important; align-content: center !important; align-items: stretch !important;
+}
+.theme-minimal .mini-panel > *, .theme-minimal .mini-panel .mini-label, .theme-minimal .money, .theme-minimal .break-time {
+  width: 100%; text-align: left !important; justify-content: flex-start !important; margin-left: 0 !important;
+}
+.theme-minimal .mini-label {
+  color: var(--cc-muted); font: 500 12px/1.2 var(--cc-font) !important;
+  text-transform: none; letter-spacing: 0;
+}
+.theme-minimal .money { color: var(--cc-text); font: 600 30px/1 var(--cc-display) !important; letter-spacing: -.02em; }
+.theme-minimal .rate-row { justify-content: flex-start; font: 600 24px/1 var(--cc-display); gap: 2px; }
+.theme-minimal .rate-row span, .theme-minimal #hourlyRate { color: var(--cc-text); font-weight: 600; }
+.theme-minimal #hourlyRate { border-radius: 6px; padding: 0 2px; background: transparent; border: 1px solid transparent; }
+.theme-minimal #hourlyRate:hover { border-color: var(--cc-frame); }
+.theme-minimal .break-title-row { justify-content: flex-start; }
+.theme-minimal .break-time { color: var(--cc-text); font: 600 22px/1.1 var(--cc-display) !important; letter-spacing: -.01em; }
+.theme-minimal .break-ready { color: var(--cc-faint); font-size: 11px; }
+
+.theme-minimal .timer-panel { align-items: center; justify-content: center; gap: 10px; padding: 18px 12px 64px !important; text-align: center; }
+.theme-minimal .timer-labels {
+  width: 84%; color: var(--cc-faint); font: 500 11px/1 var(--cc-font); letter-spacing: .08em; text-transform: uppercase;
+}
+.theme-minimal #mainTimer {
+  color: var(--cc-text); font: 600 clamp(36px, 13.5cqw, 64px)/1.05 var(--cc-display) !important;
+  letter-spacing: -.035em;
+}
+.theme-minimal .status-line { color: var(--cc-muted); font: 400 13px/1.3 var(--cc-font); }
+
+/* Skin switcher: a small accent dot with a caption on hover instead of a gem image. */
+.theme-minimal .skin-switcher-wrap { bottom: 18px; }
+.theme-minimal .skin-switcher {
+  width: 18px !important; height: 18px !important; border-radius: 50% !important;
+  background: conic-gradient(var(--cc-accent) 0 25%, #18181b 0 50%, #a855f7 0 75%, #38bdf8 0) !important;
+  box-shadow: 0 0 0 3px var(--cc-surface), 0 0 0 4px var(--cc-frame) !important; opacity: .85;
+}
+.theme-minimal .skin-switcher:hover { opacity: 1; box-shadow: 0 0 0 3px var(--cc-surface), 0 0 0 4px var(--cc-accent) !important; }
+
+/* Action buttons: neutral outlined tiles; the next sensible action is filled rose. */
+.theme-minimal .button-row { top: 72.8%; height: 14.5%; left: 22px; right: 22px; gap: 10px; }
+.theme-minimal button.action {
+  gap: 10px; background: var(--cc-surface); color: var(--cc-text);
+  border: 1px solid var(--cc-frame); border-radius: 14px; box-shadow: none;
+  transition: background .15s, border-color .15s, transform .05s;
+}
+.theme-minimal button.action:hover:not(:disabled) { background: var(--cc-raised); }
+.theme-minimal button.action:active:not(:disabled) { transform: scale(.98); }
+.theme-minimal .button-label { color: inherit; font: 600 13px/1 var(--cc-font); text-transform: none; }
+.theme-minimal .button-icon .cc-icon { width: 24px; height: 24px; filter: brightness(0); opacity: .8; }
+.theme-minimal button.action:disabled { opacity: .4; }
+/* Last action taken (e.g. "Clock In" while the shift runs): soft rose tint. */
+.theme-minimal button.action.cc-action-selected {
+  background: var(--cc-accent-soft); border-color: #f7c6d7; color: var(--cc-accent-strong);
+  outline: none !important; box-shadow: none !important;
+}
+.theme-minimal button.action.cc-action-selected:disabled { opacity: .75; }
+.theme-minimal button.action.cc-action-selected .cc-icon { filter: brightness(0) saturate(100%) invert(27%) sepia(63%) saturate(2620%) hue-rotate(318deg) brightness(88%); opacity: 1; }
+/* Suggested next step (Clock In when idle, Start Break while working, End Break on break): filled rose. */
+.theme-minimal button.action.clock-in-highlight:not(:disabled) {
+  background: var(--cc-accent); border-color: var(--cc-accent); color: #fff;
+  outline: none !important; box-shadow: 0 4px 12px rgba(224, 69, 123, .28) !important;
+}
+.theme-minimal button.action.clock-in-highlight:hover:not(:disabled) { background: var(--cc-accent-strong); }
+.theme-minimal button.action.clock-in-highlight:not(:disabled) .cc-icon { filter: none; opacity: 1; }
+
+/* Footer totals. */
+.theme-minimal .footer-strip {
+  left: 22px; right: 22px; bottom: 2.3%; height: 9%; padding: 8px;
+  background: var(--cc-raised); border: 0; border-radius: 12px; box-shadow: none;
+}
+.theme-minimal .footer-label { color: var(--cc-muted); font: 500 11px/1 var(--cc-font); gap: 6px; text-transform: none; }
+.theme-minimal .footer-strip .value { color: var(--cc-text); font: 600 15px/1 var(--cc-display) !important; }
+
+/* ---------- Monthly / Taxes / Timesheet panels ---------- */
+.theme-minimal :is(.monthly-view, .taxes-view, .timesheet-view) {
+  top: 17%; left: 22px; right: 22px; bottom: calc(9% + 32px);
+  padding: 16px; background: var(--cc-surface); border: 1px solid var(--cc-frame); border-radius: 14px; box-shadow: none; gap: 12px;
+}
+.theme-minimal :is(.monthly-eyebrow, .taxes-eyebrow, .timesheet-eyebrow) {
+  color: var(--cc-muted); font: 500 12px/1.2 var(--cc-font); text-transform: none; letter-spacing: 0;
+}
+.theme-minimal :is(.monthly-header h2, .taxes-header h2, .timesheet-header h2) {
+  color: var(--cc-text); font: 600 22px/1.15 var(--cc-display); letter-spacing: -.02em; text-transform: none;
+}
+.theme-minimal :is(.session-history-title, .tax-daily-title, .timesheet-preview-title) {
+  color: var(--cc-text); font: 600 13px/1.2 var(--cc-font); text-transform: none; letter-spacing: 0;
+}
+.theme-minimal :is(#sessionCountNote, #taxMonthLabel, #timesheetRangeLabel) { color: var(--cc-muted); font-weight: 500; }
+.theme-minimal :is(.storage-note, .taxes-estimate-note, .timesheet-saved-note) {
+  background: var(--cc-raised); border: 0; color: var(--cc-muted); font: 500 11px/1 var(--cc-font); border-radius: 999px; padding: 6px 10px;
+}
+.theme-minimal :is(.monthly-card, .tax-card, .timesheet-card) {
+  background: var(--cc-raised); border: 0; border-radius: 10px; box-shadow: none;
+}
+.theme-minimal :is(.monthly-card-label, .tax-card-label, .timesheet-card-label, .tax-rate-setting label, .timesheet-field label) {
+  color: var(--cc-muted); font: 500 11px/1.2 var(--cc-font) !important; text-transform: none; letter-spacing: 0;
+}
+.theme-minimal :is(.monthly-card-value, .tax-card-value, .timesheet-card-value) {
+  color: var(--cc-text); font: 600 17px/1.1 var(--cc-display) !important; letter-spacing: -.01em;
+}
+.theme-minimal .tax-card-value.reserve { color: var(--cc-accent); }
+.theme-minimal :is(.session-row, .tax-day-row, .timesheet-row, .empty-history, .tax-empty, .timesheet-empty) {
+  background: var(--cc-surface); border: 1px solid var(--cc-frame); border-radius: 10px; box-shadow: none; color: var(--cc-text);
+}
+.theme-minimal :is(.session-date, .tax-day-date, .timesheet-row-head) { color: var(--cc-text); font-family: var(--cc-font); font-weight: 600; }
+.theme-minimal :is(.session-window, .session-metrics, .tax-day-metrics, .timesheet-row-metrics, .tax-day-reserve) {
+  color: var(--cc-muted); font-family: var(--cc-font) !important;
+}
+.theme-minimal .tax-rate-setting { background: var(--cc-raised); border: 0; border-radius: 10px; }
+.theme-minimal .tax-rate-control {
+  background: var(--cc-surface); border: 1px solid var(--cc-frame); border-radius: 8px; color: var(--cc-muted);
+  font: 600 14px/1 var(--cc-font); padding: 6px 10px;
+}
+.theme-minimal .tax-rate-control:focus-within { border-color: var(--cc-accent); outline: 3px solid var(--cc-accent-soft); }
+.theme-minimal #taxReserveRate { border: 0 !important; outline: 0 !important; padding: 0; color: var(--cc-text); font: 600 14px/1 var(--cc-font); }
+
+/* List rows (Monthly sessions, Taxes days, Timesheet shifts): one readable type scale. */
+.theme-minimal :is(.session-row, .tax-day-row, .timesheet-row) { padding: 10px 12px; }
+.theme-minimal :is(.session-date, .tax-day-date, .timesheet-row-head) { font: 600 13px/1.3 var(--cc-font) !important; color: var(--cc-text); }
+.theme-minimal .timesheet-row-head > span:not(:first-child), .theme-minimal .session-window {
+  color: var(--cc-muted) !important; font: 500 12px/1.3 var(--cc-font) !important;
+}
+.theme-minimal .tax-day-reserve { color: var(--cc-accent); font: 600 12px/1.3 var(--cc-font) !important; }
+.theme-minimal :is(.session-metrics, .tax-day-metrics, .timesheet-row-metrics) {
+  color: var(--cc-muted); font: 500 11px/1.5 var(--cc-font) !important;
+}
+.theme-minimal :is(.session-edit-button, .session-delete-button, .timesheet-session-edit-button) {
+  font: 500 11px/1 var(--cc-font) !important; padding: 5px 9px !important; border-radius: 6px !important;
+}
+.theme-minimal .session-delete-button:hover { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
+.theme-minimal .timesheet-field input { font: 400 13px/1 var(--cc-font) !important; padding: 0 10px; height: 34px; }
+
+/* Monthly totals detail view. */
+.theme-minimal .month-label {
+  background: transparent; border: 0; box-shadow: none; color: var(--cc-text);
+  font: 600 15px/1.2 var(--cc-font); letter-spacing: 0;
+}
+.theme-minimal .month-nav-btn { width: 32px; height: 32px; padding: 0; display: grid; place-items: center; }
+.theme-minimal .month-nav-btn:disabled { opacity: .35; }
+.theme-minimal .today-work-card { background: var(--cc-accent-soft) !important; }
+.theme-minimal .today-work-card .monthly-card-label { color: var(--cc-accent-strong) !important; }
+.theme-minimal .today-work-card .monthly-card-value { color: var(--cc-text) !important; }
+.theme-minimal .tax-footnote { color: var(--cc-faint); font: 400 11px/1.4 var(--cc-font); }
+
+.theme-minimal :is(input, select), .theme-minimal #taxReserveRate {
+  color: var(--cc-text); background: var(--cc-surface); border: 1px solid var(--cc-frame); border-radius: 8px;
+  font-family: var(--cc-font); box-shadow: none;
+}
+.theme-minimal :is(input, select):focus { border-color: var(--cc-accent); outline: 3px solid var(--cc-accent-soft); outline-offset: 0; }
+.theme-minimal input::-webkit-calendar-picker-indicator { filter: none; opacity: .5; }
+
+/* Buttons inside panels and dialogs. */
+.theme-minimal :is(.month-nav-btn, .session-edit-button, .session-delete-button, .timesheet-session-edit-button,
+  .session-editor-action, .auto-email-action, .auto-email-small-button, .session-add-break, .session-remove-break, .cc-plain-button) {
+  color: var(--cc-text); background: var(--cc-surface); border: 1px solid var(--cc-frame); border-radius: 8px;
+  font-family: var(--cc-font); font-weight: 500; text-transform: none; box-shadow: none;
+}
+.theme-minimal :is(.month-nav-btn, .session-edit-button, .timesheet-session-edit-button, .cc-plain-button):hover { background: var(--cc-raised); }
+.theme-minimal .timesheet-download {
+  color: var(--cc-text); background: var(--cc-surface); border: 1px solid var(--cc-frame); border-radius: 10px;
+  font: 600 12px/1 var(--cc-font) !important; text-transform: none; letter-spacing: 0; box-shadow: none; min-height: 36px;
+}
+.theme-minimal .timesheet-download:not(.secondary):first-child { background: var(--cc-text); border-color: var(--cc-text); color: #fff; }
+.theme-minimal .timesheet-download:hover { background: var(--cc-raised); }
+.theme-minimal .timesheet-download:not(.secondary):first-child:hover { background: #3f3f46; }
+.theme-minimal :is(input, button):focus-visible { outline: 2px solid var(--cc-accent); outline-offset: 2px; }
+
+/* ---------- Monthly calendar ---------- */
+.theme-minimal .cc-calendar { left: 22px; right: 22px; top: 17%; bottom: 20px; gap: 12px; }
+.theme-minimal .cc-calendar-main, .theme-minimal .cc-calendar-metrics { gap: 12px; }
+.theme-minimal :is(.cc-metric, .cc-calendar-panel, .cc-calendar-footer, .cc-calendar-action) {
+  background: var(--cc-surface); border: 1px solid var(--cc-frame); border-radius: 14px; box-shadow: none;
+}
+.theme-minimal .cc-metric { align-items: flex-start; text-align: left; padding: 12px 16px; gap: 6px; }
+.theme-minimal .cc-metric .cc-icon { display: none; }
+.theme-minimal .cc-metric-label { color: var(--cc-muted); font: 500 12px/1.2 var(--cc-font); text-transform: none; }
+.theme-minimal .cc-metric-value { color: var(--cc-text); font: 600 26px/1.05 var(--cc-display); letter-spacing: -.02em; }
+.theme-minimal .cc-calendar-panel { padding: 12px 10px 10px; gap: 8px; }
+.theme-minimal .cc-calendar-eyebrow { display: none; }
+.theme-minimal .cc-calendar-title { color: var(--cc-text); font: 600 15px/1.2 var(--cc-font); }
+.theme-minimal .cc-calendar-navigation button { color: var(--cc-muted); border-radius: 6px; }
+.theme-minimal .cc-calendar-navigation button .cc-icon { filter: brightness(0); opacity: .55; width: 18px; height: 18px; }
+.theme-minimal .cc-calendar-navigation button:hover:not(:disabled) { background: var(--cc-raised); }
+.theme-minimal .cc-calendar-weekdays { color: var(--cc-faint); font: 500 11px/1 var(--cc-font); }
+.theme-minimal .cc-calendar-grid { gap: 2px; }
+.theme-minimal .cc-calendar-day {
+  border: 0; border-radius: 8px; background: transparent; color: var(--cc-text);
+  font: 500 13px/1 var(--cc-font);
+}
+.theme-minimal .cc-calendar-day:hover:not(:disabled) { background: var(--cc-raised); }
+.theme-minimal .cc-calendar-day.outside { opacity: .3; }
+.theme-minimal .cc-calendar-day.today { color: var(--cc-accent); font-weight: 700; }
+.theme-minimal .cc-calendar-day.has-work::after { background: var(--cc-accent); width: 4px; height: 4px; bottom: 4px; }
+.theme-minimal .cc-calendar-day[aria-selected=true] {
+  background: var(--cc-text); color: #fff; outline: none; box-shadow: none;
+}
+.theme-minimal .cc-calendar-day[aria-selected=true].has-work::after { background: #fff; }
+.theme-minimal .cc-calendar-gem { display: none; }
+.theme-minimal .cc-calendar-actions { gap: 10px; }
+.theme-minimal .cc-calendar-action {
+  color: var(--cc-text); font: 600 12px/1.1 var(--cc-font); text-transform: none; gap: 8px;
+}
+.theme-minimal .cc-calendar-action .cc-icon { width: 22px; height: 22px; filter: brightness(0); opacity: .75; }
+.theme-minimal .cc-calendar-action:hover:not(:disabled) { background: var(--cc-raised); border-color: var(--cc-frame); }
+.theme-minimal .cc-calendar-footer { background: var(--cc-raised); border: 0; }
+.theme-minimal .cc-calendar-footer span { color: var(--cc-muted); font: 500 11px/1 var(--cc-font); text-transform: none; }
+.theme-minimal .cc-calendar-footer strong { color: var(--cc-text); font: 600 18px/1 var(--cc-display); letter-spacing: -.01em; }
+
+/* ---------- Dialogs & toasts ---------- */
+.theme-minimal :is(.session-editor-overlay, .auto-email-overlay, .cc-clear-dialog) { background: rgba(24, 24, 27, .35); }
+.theme-minimal :is(.session-editor-dialog, .auto-email-dialog, .cc-clear-card) {
+  background: var(--cc-surface); color: var(--cc-text); border: 1px solid var(--cc-frame); border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(24, 24, 27, .2);
+}
+.theme-minimal :is(.session-editor-header h2, .auto-email-header h2, .cc-clear-card h2) {
+  color: var(--cc-text); font: 600 18px/1.2 var(--cc-display); text-transform: none;
+}
+.theme-minimal :is(.session-editor-breaks, .session-break-row, .session-editor-summary-card, .auto-email-status-card, .auto-email-route) {
+  background: var(--cc-raised); border-color: transparent;
+}
+.theme-minimal :is(.undo-toast, .session-delete-toast, .session-edit-toast) {
+  color: #fff; background: var(--cc-text); border: 0; border-radius: 10px; box-shadow: 0 8px 24px rgba(24, 24, 27, .25);
+}
+
+/* Shift editor and auto-email dialogs: same type scale as the panels. */
+.theme-minimal :is(.session-editor-eyebrow, .auto-email-eyebrow) {
+  color: var(--cc-muted); font: 500 12px/1.2 var(--cc-font) !important; text-transform: none; letter-spacing: 0;
+}
+.theme-minimal :is(.session-editor-intro, .session-editor-live-note, .auto-email-help, .auto-email-schedule, .auto-email-status-sub) {
+  color: var(--cc-muted); font: 400 12px/1.5 var(--cc-font) !important;
+}
+.theme-minimal :is(.session-editor-field label, .session-break-field label, .auto-email-field label, .session-breaks-title,
+  .session-editor-summary-label, .auto-email-route-label) {
+  color: var(--cc-muted); font: 500 12px/1.2 var(--cc-font) !important; text-transform: none; letter-spacing: 0;
+}
+.theme-minimal :is(.session-editor-dialog, .auto-email-dialog) input {
+  height: 36px; padding: 0 10px; font: 400 13px/1 var(--cc-font) !important; letter-spacing: 0;
+}
+.theme-minimal :is(.session-editor-summary-value, .auto-email-route-value, .auto-email-status-title) {
+  color: var(--cc-text); font: 600 15px/1.2 var(--cc-display) !important;
+}
+.theme-minimal .session-editor-summary-card { border-radius: 10px; }
+.theme-minimal :is(.session-editor-dialog, .auto-email-dialog) input:focus {
+  box-shadow: none !important; border-color: var(--cc-accent) !important; outline: 3px solid var(--cc-accent-soft) !important; outline-offset: 0 !important;
+}
+.theme-minimal .session-break-open, .theme-minimal .session-break-empty { border-color: var(--cc-frame); color: var(--cc-faint); font-family: var(--cc-font); }
+.theme-minimal :is(.session-editor-close, .auto-email-close) {
+  width: 30px; height: 30px; display: grid; place-items: center; padding: 0;
+  background: transparent !important; border: 0 !important; border-radius: 8px; box-shadow: none !important;
+  color: var(--cc-muted) !important; font: 400 18px/1 var(--cc-font) !important;
+}
+.theme-minimal :is(.session-editor-close, .auto-email-close):hover { background: var(--cc-raised) !important; color: var(--cc-text) !important; }
+.theme-minimal :is(.session-editor-action, .auto-email-action) { min-height: 38px; font: 600 13px/1 var(--cc-font) !important; text-transform: none; border-radius: 10px; }
+.theme-minimal :is(.session-editor-action, .auto-email-action):not(.secondary):not(.danger) {
+  background: var(--cc-accent); border-color: var(--cc-accent); color: #fff;
+}
+.theme-minimal :is(.session-editor-action, .auto-email-action):not(.secondary):not(.danger):hover { background: var(--cc-accent-strong); }
+.theme-minimal .auto-email-action.danger { color: #b91c1c; border-color: #fecaca; background: #fff; }
+.theme-minimal .session-editor-error { color: #b91c1c; }
+
+/* Team account panel (team.css uses fixed dark colours; re-skin it for the light theme). */
+.theme-minimal .cc-team-overlay { background: rgba(24, 24, 27, .35); }
+.theme-minimal .cc-team-dialog {
+  --team-accent: var(--cc-accent);
+  background: var(--cc-surface); color: var(--cc-text); border: 1px solid var(--cc-frame); border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(24, 24, 27, .2); font-family: var(--cc-font);
+}
+.theme-minimal .cc-team-heading small { color: var(--cc-muted); font: 500 12px/1.2 var(--cc-font); letter-spacing: 0; text-transform: none; }
+.theme-minimal .cc-team-dialog h2 { color: var(--cc-text); font: 600 20px/1.2 var(--cc-display); }
+.theme-minimal .cc-team-dialog h3 { color: var(--cc-text); font: 600 15px/1.3 var(--cc-font); }
+.theme-minimal .cc-team-dialog section:not(.cc-team-dialog) { border-top-color: var(--cc-frame); }
+.theme-minimal .cc-team-dialog label { color: var(--cc-muted); font-weight: 500; }
+.theme-minimal .cc-team-dialog input { background: var(--cc-surface); color: var(--cc-text); border-color: var(--cc-frame); }
+.theme-minimal .cc-team-dialog input:focus { outline: 3px solid var(--cc-accent-soft); border-color: var(--cc-accent); outline-offset: 0; }
+.theme-minimal .cc-team-dialog button { background: var(--cc-accent); border-color: var(--cc-accent); color: #fff; border-radius: 10px; font: 600 13px/1.2 var(--cc-font); }
+.theme-minimal .cc-team-dialog button:hover:not(:disabled) { background: var(--cc-accent-strong); }
+.theme-minimal .cc-team-dialog button.cc-team-secondary { background: var(--cc-surface); color: var(--cc-text); border-color: var(--cc-frame); }
+.theme-minimal .cc-team-dialog button.cc-team-secondary:hover:not(:disabled) { background: var(--cc-raised); }
+.theme-minimal #ccTeamClose { background: transparent; border-color: transparent; color: var(--cc-muted); font-size: 20px; }
+.theme-minimal #ccTeamClose:hover { background: var(--cc-raised); color: var(--cc-text); }
+.theme-minimal #ccTeamQuit { background: var(--cc-surface); color: var(--cc-text); border-color: var(--cc-frame); }
+.theme-minimal .cc-team-dialog button:focus-visible { outline: 2px solid var(--cc-accent); }
+.theme-minimal .cc-team-notice { background: var(--cc-raised); border-color: transparent; color: var(--cc-text); }
+.theme-minimal .cc-team-muted { color: var(--cc-muted); }
+.theme-minimal :is(.cc-team-comparison > div) { background: var(--cc-raised); border-color: transparent; }
+.theme-minimal .cc-team-member { border-bottom-color: var(--cc-frame); }
+
+/* Slim neutral scrollbars for the scrolling lists. */
+.theme-minimal ::-webkit-scrollbar { width: 8px; height: 8px; }
+.theme-minimal ::-webkit-scrollbar-track { background: transparent; }
+.theme-minimal ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 999px; border: 2px solid var(--cc-surface); }
+.theme-minimal ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+.theme-minimal ::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+
+/* Small windows (down to the 430x700 minimum): tighten the busiest view. */
+@media (max-height: 745px), (max-width: 455px) {
+  .theme-minimal :is(.monthly-view, .taxes-view, .timesheet-view) { padding: 12px; gap: 8px; }
+  .theme-minimal :is(.monthly-header h2, .taxes-header h2, .timesheet-header h2) { font-size: 18px; }
+  .theme-minimal .timesheet-header { margin-bottom: -2px; }
+  .theme-minimal .timesheet-form { gap: 4px 8px; }
+  .theme-minimal .timesheet-field input { height: 30px !important; }
+  .theme-minimal .timesheet-card { min-height: 0; padding: 6px 8px; }
+  .theme-minimal .timesheet-card-value { font-size: 15px !important; }
+  .theme-minimal .timesheet-download { min-height: 32px; }
+  .theme-minimal .cc-timesheet-day-actions { margin-bottom: 2px; }
+}
+
+/* ---------- Mini corner widget ---------- */
+body.corner-mode #app.theme-minimal { background: transparent; border: 0; box-shadow: none; }
+body.corner-mode .theme-minimal .corner-mini {
+  background: var(--cc-surface) !important; border: 1px solid var(--cc-frame) !important; border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(24, 24, 27, .18) !important; padding: 8px; gap: 6px;
+}
+body.corner-mode .theme-minimal .corner-mini-top { background: transparent !important; border: 0 !important; }
+body.corner-mode .theme-minimal .corner-mini-title { color: var(--cc-text) !important; font: 600 13px/1 var(--cc-font) !important; }
+body.corner-mode .theme-minimal .corner-mini-readout { background: var(--cc-raised) !important; border: 0 !important; box-shadow: none !important; }
+body.corner-mode .theme-minimal .corner-timer { color: var(--cc-text) !important; font: 600 34px/1.1 var(--cc-display) !important; letter-spacing: -.03em; }
+body.corner-mode .theme-minimal .corner-status { color: var(--cc-muted) !important; font-family: var(--cc-font); }
+body.corner-mode .theme-minimal :is(.corner-chip, .mini-control) {
+  background: var(--cc-surface) !important; color: var(--cc-text) !important; border: 1px solid var(--cc-frame) !important;
+  font-family: var(--cc-font) !important; font-weight: 500 !important; box-shadow: none !important;
+}
+body.corner-mode .theme-minimal .corner-gem-small {
+  width: 12px; height: 12px; border-radius: 50%; background: var(--cc-accent); box-shadow: 0 0 0 3px var(--cc-accent-soft);
+}
+
+/* ---------- Clean Minimal Dark (1.4.0) ----------
+ * Same layout; extras.js adds .cc-dark for the "Clean Minimal Dark" skin or when
+ * "Follow Windows dark mode" is on. Only colours change here. */
+#app.theme-minimal.cc-dark {
+  --cc-accent: #f0609a;
+  --cc-accent-strong: #ff7cae;
+  --cc-accent-soft: rgba(240, 96, 154, .16);
+  --cc-text: #f4f4f5;
+  --cc-muted: #a1a1aa;
+  --cc-faint: #71717a;
+  --cc-frame: #2f2f35;
+  --cc-surface: #18181b;
+  --cc-raised: #232328;
+  color-scheme: dark;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
+}
+#app.theme-minimal.cc-dark :is(.view-tab .cc-icon, .button-icon .cc-icon, .cc-calendar-navigation button .cc-icon, .cc-calendar-action .cc-icon) {
+  filter: brightness(0) invert(1);
+}
+#app.theme-minimal.cc-dark .view-tab.active { box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+#app.theme-minimal.cc-dark button.action.cc-action-selected { border-color: rgba(240, 96, 154, .35); }
+#app.theme-minimal.cc-dark button.action.cc-action-selected .cc-icon {
+  filter: brightness(0) saturate(100%) invert(58%) sepia(52%) saturate(1500%) hue-rotate(300deg) brightness(101%);
+}
+#app.theme-minimal.cc-dark button.action.clock-in-highlight:not(:disabled) { box-shadow: 0 4px 14px rgba(240, 96, 154, .3) !important; }
+#app.theme-minimal.cc-dark #closeButton:hover { background: rgba(239, 68, 68, .18) !important; color: #fca5a5 !important; }
+#app.theme-minimal.cc-dark .cc-calendar-day[aria-selected=true] { color: var(--cc-surface); }
+#app.theme-minimal.cc-dark .cc-calendar-day[aria-selected=true].has-work::after { background: var(--cc-surface); }
+#app.theme-minimal.cc-dark .timesheet-download:not(.secondary):first-child { color: var(--cc-surface); }
+#app.theme-minimal.cc-dark .timesheet-download:not(.secondary):first-child:hover { background: #d4d4d8; }
+#app.theme-minimal.cc-dark .session-delete-button:hover { background: rgba(239, 68, 68, .16); border-color: rgba(239, 68, 68, .35); color: #fca5a5; }
+#app.theme-minimal.cc-dark .auto-email-action.danger { background: transparent; color: #fca5a5; border-color: rgba(239, 68, 68, .35); }
+#app.theme-minimal.cc-dark :is(.session-editor-error) { color: #fca5a5; }
+#app.theme-minimal.cc-dark :is(.undo-toast, .session-delete-toast, .session-edit-toast) { color: var(--cc-surface); }
+#app.theme-minimal.cc-dark :is(.session-editor-overlay, .auto-email-overlay, .cc-clear-dialog, .cc-team-overlay) { background: rgba(0, 0, 0, .55); }
+#app.theme-minimal.cc-dark :is(.session-editor-dialog, .auto-email-dialog, .cc-clear-card, .cc-team-dialog) { box-shadow: 0 20px 50px rgba(0, 0, 0, .55); }
+#app.theme-minimal.cc-dark input::-webkit-calendar-picker-indicator { filter: invert(1); }
+#app.theme-minimal.cc-dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
+#app.theme-minimal.cc-dark ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+body.corner-mode #app.theme-minimal.cc-dark .corner-mini { box-shadow: 0 10px 30px rgba(0, 0, 0, .5) !important; }

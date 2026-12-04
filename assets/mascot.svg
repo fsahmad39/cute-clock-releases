@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 6 120 106">
+  <!-- Alarm buddy mascot (1.4.3): the app icon without its tile, for empty screens. -->
+  <line x1="38" y1="100" x2="32" y2="108" stroke="#c2366f" stroke-width="5" stroke-linecap="round"/>
+  <line x1="82" y1="100" x2="88" y2="108" stroke="#c2366f" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="32" cy="30" r="13" fill="#ff4f93"/>
+  <circle cx="88" cy="30" r="13" fill="#ff4f93"/>
+  <circle cx="60" cy="66" r="39" fill="#ff6fa8"/>
+  <circle cx="60" cy="66" r="30" fill="#ffffff"/>
+  <circle cx="50" cy="62" r="4" fill="#4a2a3a"/>
+  <circle cx="70" cy="62" r="4" fill="#4a2a3a"/>
+  <ellipse cx="43" cy="73" rx="5" ry="3" fill="#ffb3d1"/>
+  <ellipse cx="77" cy="73" rx="5" ry="3" fill="#ffb3d1"/>
+  <path d="M53 74 Q60 81 67 74" fill="none" stroke="#4a2a3a" stroke-width="3" stroke-linecap="round"/>
+</svg>
